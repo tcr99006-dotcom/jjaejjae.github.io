@@ -126,6 +126,18 @@
       border-radius: 0;
       transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* 모바일(lg 미만) STUDIO HOME에서는 영상 원본 비율에 맞춰 좌우 잘림 방지 */
+    @media (max-width: 1023px) {
+      #studioStage.studio-home-mobile {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: var(--hero-aspect, 4 / 3);
+      }
+      #studioStage:not(.studio-home-mobile) {
+        min-height: 65vh;
+      }
+    }
     #heroStageLayer.is-pip {
       inset: auto 20px 64px auto;
       width: 268px;
@@ -262,7 +274,7 @@
     <!-- =================================================================== -->
     <!-- 우측 메인 스테이지: 멀티캠 전환 + 심슨 PIP + 서브 채널 뷰 -->
     <!-- =================================================================== -->
-    <main id="studioStage" class="relative flex-1 min-h-[580px] lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18]">
+    <main id="studioStage" class="studio-home-mobile relative flex-1 lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18] mb-20 lg:mb-0">
 
       <!-- 방송 컷 전환 플래시 오버레이 -->
       <div id="camCutFlash" class="pointer-events-none absolute inset-0 z-50 bg-sky-200 opacity-0"></div>
@@ -401,7 +413,9 @@
           id="heroStudioImg"
           src="./Gemini_Generated_Image_6yxw436yxw436yxw.png"
           alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼"
-          class="hidden absolute inset-0 w-full h-full object-cover object-center lg:object-[58%_center] scale-[1.03] transition duration-500 mood-original"
+          class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
+        />
+
         <!-- 3) 메인 스튜디오 배경 동영상 (GitHub 호스팅 기본 ver0.2.mp4 자동 로드 + 드래그/업로드 교체 지원) -->
         <video
           id="heroStudioVideo"
@@ -411,7 +425,7 @@
           loop
           muted
           playsinline
-          class="hidden absolute inset-0 w-full h-full object-cover object-center lg:object-[58%_center] scale-[1.03] transition duration-500 mood-original"
+          class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
         ></video>
 
         <!-- 좌측 메뉴와 자연스럽게 이어지는 소프트 페이드 + 상하단 비네팅 -->
@@ -503,16 +517,16 @@
       <!-- ================================================================= -->
       <!-- 우측 하단 스튜디오 무드 & 배경 미디어(이미지/영상) 교체 컨트롤 바 -->
       <!-- ================================================================= -->
-      <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-[#0d0e18]/92 backdrop-blur-lg border border-white/15 rounded-full px-3.5 py-2 shadow-xl">
-        <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">MOOD</span>
-        <button type="button" data-mood="original" class="mood-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-white cursor-pointer transition">원본</button>
-        <button type="button" data-mood="midnight" class="mood-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">심야</button>
-        <button type="button" data-mood="vivid" class="mood-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">선명</button>
-        <span class="w-px h-4 bg-white/15 mx-0.5"></span>
-        <button type="button" id="btnToggleVideoMute" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 cursor-pointer transition" title="배경 영상 소리 켜기/끄기">
+      <div class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 bg-[#0d0e18]/92 backdrop-blur-lg border border-white/15 rounded-full px-3 sm:px-3.5 py-2 shadow-xl overflow-x-auto">
+        <span class="text-[11px] font-mono text-slate-400 hidden sm:inline whitespace-nowrap">MOOD</span>
+        <button type="button" data-mood="original" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-white cursor-pointer transition">원본</button>
+        <button type="button" data-mood="midnight" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">심야</button>
+        <button type="button" data-mood="vivid" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">선명</button>
+        <span class="w-px h-4 bg-white/15 mx-0.5 shrink-0"></span>
+        <button type="button" id="btnToggleVideoMute" class="hidden whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 cursor-pointer transition" title="배경 영상 소리 켜기/끄기">
           🔇 음소거
         </button>
-        <button type="button" id="btnReplaceHero" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 border border-sky-400/30 cursor-pointer transition" title="이미지(PNG/JPG) 또는 동영상(MP4/WebM)을 선택하거나 화면에 드래그하세요">
+        <button type="button" id="btnReplaceHero" class="whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 border border-sky-400/30 cursor-pointer transition" title="이미지(PNG/JPG) 또는 동영상(MP4/WebM)을 선택하거나 화면에 드래그하세요">
           🎬 이미지/영상 넣기
         </button>
       </div>
@@ -569,8 +583,15 @@
     }
 
     // 기본 호스팅 동영상(./ver0.2.mp4) 로드 성공/실패 처리
+    function syncMobileHeroAspect(width, height) {
+      if (studioStage && width > 0 && height > 0) {
+        studioStage.style.setProperty('--hero-aspect', `${width} / ${height}`);
+      }
+    }
+
     function activateLoadedHeroVideo() {
       if (!heroStudioVideo) return;
+      syncMobileHeroAspect(heroStudioVideo.videoWidth, heroStudioVideo.videoHeight);
       heroStudioImg?.classList.add('hidden');
       simpsonFallbackSvg?.classList.add('hidden');
       heroStudioVideo.classList.remove('hidden');
@@ -581,6 +602,9 @@
       }
     }
 
+    heroStudioVideo?.addEventListener('loadedmetadata', () => {
+      syncMobileHeroAspect(heroStudioVideo.videoWidth, heroStudioVideo.videoHeight);
+    });
     heroStudioVideo?.addEventListener('loadeddata', activateLoadedHeroVideo);
     heroStudioVideo?.addEventListener('error', () => {
       heroStudioVideo.classList.add('hidden');
@@ -595,6 +619,7 @@
     heroStudioImg?.addEventListener('load', () => {
       if (heroStudioVideo && !heroStudioVideo.classList.contains('hidden')) return;
       if (heroStudioImg.naturalWidth > 0) {
+        syncMobileHeroAspect(heroStudioImg.naturalWidth, heroStudioImg.naturalHeight);
         heroStudioImg.classList.remove('hidden');
         simpsonFallbackSvg?.classList.add('hidden');
       }
@@ -1382,6 +1407,7 @@
       }
 
       const isHome = menuKey === 'home';
+      studioStage?.classList.toggle('studio-home-mobile', isHome);
       btnBackToStudio?.classList.toggle('hidden', isHome);
       heroStageLayer?.classList.toggle('is-pip', !isHome);
       pipOverlayUi?.classList.toggle('hidden', isHome);
