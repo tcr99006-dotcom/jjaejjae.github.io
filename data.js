@@ -243,7 +243,7 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: 'NH농협카드 포인트 통합 조회·사용 UX',
+          title: 'NH농협카드 ‘스마트앱’ 리뉴얼',
           caption: '본사 현업 인터뷰 기반 분산 포인트 정책 통합 구조화 시안',
           accent: '#10b981',
           imageData: null
