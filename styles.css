@@ -202,6 +202,7 @@ body {
  * ========================================================================== */
 .studio-scroll::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 .studio-scroll::-webkit-scrollbar-track {
@@ -211,4 +212,18 @@ body {
 .studio-scroll::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.22);
   border-radius: 999px;
+}
+
+/* ==========================================================================
+ * 산출물 전체화면 확대 라이트박스 캔버스 (줌 & 드래그 패닝)
+ * ========================================================================== */
+.lightbox-canvas.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  cursor: grab;
+}
+
+.lightbox-canvas.is-zoomed.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }

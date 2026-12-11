@@ -213,24 +213,24 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- 2-Depth 프로젝트 상세 모달 (좌측: 산출물 이미지 / 우측: 안내글) -->
+      <!-- 2-Depth 프로젝트 상세 모달 (좌측 대형 산출물 뷰어 / 우측 Show Notes) -->
       <!-- ================================================================= -->
       <div
         id="episodeModal"
-        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center overflow-y-auto"
+        class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-2 sm:p-3 lg:p-4 flex items-center justify-center overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modalTitle"
       >
-        <div class="w-full max-w-6xl rounded-3xl bg-[#101322] border border-white/15 shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
-          <!-- 모달 헤더 -->
-          <div class="px-6 sm:px-8 py-4 sm:py-5 bg-gradient-to-r from-sky-500/15 via-pink-500/10 to-transparent border-b border-white/10 flex items-start justify-between gap-4 shrink-0">
+        <div class="w-full max-w-[1600px] h-[94vh] max-h-[94vh] rounded-2xl sm:rounded-3xl bg-[#101322] border border-white/15 shadow-2xl overflow-hidden my-auto flex flex-col">
+          <!-- 모달 헤더 (컴팩트 구성으로 산출물 세로 공간 극대화) -->
+          <div class="px-4 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-sky-500/15 via-pink-500/10 to-transparent border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span id="modalEpBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">EP.07</span>
-                <span id="modalMeta" class="text-xs sm:text-sm font-mono text-slate-300">(주)핀테크 · 사업기획팀 과장(PO) · 2025.04–2026.09</span>
+              <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                <span id="modalEpBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">EP.07</span>
+                <span id="modalMeta" class="text-xs font-mono text-slate-300 truncate">(주)핀테크 · 사업기획팀 과장(PO) · 2025.04–2026.09</span>
               </div>
-              <h2 id="modalTitle" class="text-xl sm:text-2xl font-black text-white leading-snug">프로젝트 제목</h2>
+              <h2 id="modalTitle" class="text-lg sm:text-xl font-black text-white leading-snug line-clamp-2 sm:truncate">프로젝트 제목</h2>
             </div>
             <button
               type="button"
@@ -242,29 +242,93 @@
             </button>
           </div>
 
-          <!-- 모달 본문: 좌측 산출물 이미지 뷰어 / 우측 Show Notes 안내글 -->
+          <!-- 모달 본문: 좌측 대형 산출물 이미지 뷰어 / 우측 접이식 Show Notes -->
           <div id="modalBody" class="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden"></div>
 
           <!-- 산출물 이미지 테스트 교체용 숨김 파일 입력 -->
           <input type="file" id="deliverableFileInput" accept="image/*" class="hidden" />
 
           <!-- 모달 푸터 (이전/다음 에피소드 네비게이션) -->
-          <div class="px-6 sm:px-8 py-3.5 bg-black/35 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
+          <div class="px-4 sm:px-6 py-2.5 sm:py-3 bg-black/40 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
             <button
               type="button"
               id="btnPrevEp"
-              class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
             >
               ← 이전 에피소드
             </button>
+            <p id="modalFooterHint" class="hidden md:block text-xs font-mono text-slate-400 truncate">
+              이미지를 클릭하면 전체화면으로 크게 확대해 볼 수 있습니다 · ←/→ 산출물 전환
+            </p>
             <button
               type="button"
               id="btnNextEp"
-              class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
             >
               다음 에피소드 →
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 3-Depth 산출물 전체화면 확대 뷰어 (라이트박스 + 배율 줌) -->
+      <!-- ================================================================= -->
+      <div
+        id="deliverableLightbox"
+        class="hidden fixed inset-0 z-[60] bg-[#05070e]/95 backdrop-blur-xl flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="산출물 전체화면 확대 보기"
+      >
+        <!-- 상단 툴바 -->
+        <div class="px-4 sm:px-6 py-3 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">1 / 2</span>
+            <div class="min-w-0">
+              <p id="lightboxTitle" class="text-sm sm:text-base font-bold text-white truncate">산출물 제목</p>
+              <p id="lightboxCaption" class="text-xs text-slate-400 truncate">산출물 설명</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div class="inline-flex items-center rounded-xl bg-white/[0.06] border border-white/10 p-0.5">
+              <button type="button" id="btnZoomOut" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer" title="축소">−</button>
+              <button type="button" id="btnZoomReset" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-xs font-mono font-semibold text-sky-300 min-w-[54px] transition cursor-pointer" title="화면 맞춤">100%</button>
+              <button type="button" id="btnZoomIn" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer" title="확대">+</button>
+            </div>
+            <button
+              type="button"
+              id="btnCloseLightbox"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer"
+              aria-label="확대 보기 닫기"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- 확대 캔버스 영역 -->
+        <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+          <div id="lightboxCanvas" class="lightbox-canvas w-full h-full overflow-auto studio-scroll flex items-center justify-center p-4 sm:p-8">
+            <div id="lightboxMediaWrap" class="flex items-center justify-center transition-transform duration-150"></div>
+          </div>
+
+          <button
+            type="button"
+            id="btnLightboxPrev"
+            class="hidden absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-2xl flex items-center justify-center transition cursor-pointer shadow-xl"
+            aria-label="이전 산출물"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            id="btnLightboxNext"
+            class="hidden absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-2xl flex items-center justify-center transition cursor-pointer shadow-xl"
+            aria-label="다음 산출물"
+          >
+            ›
+          </button>
         </div>
       </div>
 

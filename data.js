@@ -253,6 +253,12 @@ window.PORTFOLIO_DATA = {
           caption: '명도 대비·키보드 포커스·대체텍스트 심사 대응 체크리스트',
           accent: '#f59e0b',
           imageData: null
+        },
+        {
+          title: 'KB국민은행 ‘KB스타뱅킹’ 외환 파트 리뉴얼',
+          caption: '명도 대비·키보드 포커스·대체텍스트 심사 대응 체크리스트',
+          accent: '#f59e0b',
+          imageData: null
         }
       ]
     }

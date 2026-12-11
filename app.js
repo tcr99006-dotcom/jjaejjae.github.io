@@ -692,13 +692,15 @@
   }
 
   // =========================================================================
-  // 4. 2-Depth 프로젝트 상세 모달 (좌측: 산출물 이미지 뷰어 / 우측: 안내글)
+  // 4. 2-Depth 프로젝트 상세 모달 (좌측 대형 산출물 뷰어 / 우측 접이식 Show Notes)
+  //    + 3-Depth 산출물 전체화면 확대 라이트박스 (배율 줌 & 드래그 패닝)
   // =========================================================================
   const episodeModal = document.getElementById('episodeModal');
   const modalEpBadge = document.getElementById('modalEpBadge');
   const modalMeta = document.getElementById('modalMeta');
   const modalTitle = document.getElementById('modalTitle');
   const modalBody = document.getElementById('modalBody');
+  const modalFooterHint = document.getElementById('modalFooterHint');
   const btnCloseModal = document.getElementById('btnCloseModal');
   const btnPrevEp = document.getElementById('btnPrevEp');
   const btnNextEp = document.getElementById('btnNextEp');
@@ -706,13 +708,29 @@
   const nowPlayingTitle = document.getElementById('nowPlayingTitle');
   const nowPlayingTime = document.getElementById('nowPlayingTime');
 
+  const deliverableLightbox = document.getElementById('deliverableLightbox');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCanvas = document.getElementById('lightboxCanvas');
+  const lightboxMediaWrap = document.getElementById('lightboxMediaWrap');
+  const btnZoomOut = document.getElementById('btnZoomOut');
+  const btnZoomReset = document.getElementById('btnZoomReset');
+  const btnZoomIn = document.getElementById('btnZoomIn');
+  const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+  const btnLightboxPrev = document.getElementById('btnLightboxPrev');
+  const btnLightboxNext = document.getElementById('btnLightboxNext');
+
   let currentEpIndex = 0;
   let currentDeliverableIndex = 0;
+  let isNotesCollapsed = false;
+  let lightboxZoom = 1;
+  const ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
   function buildDeliverableWireframeSvg(ep, item) {
     const accent = item.accent || '#38bdf8';
     return `
-      <svg viewBox="0 0 800 500" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
         <rect width="800" height="500" fill="#0d111f" />
         <rect x="28" y="28" width="744" height="56" rx="14" fill="#151b2e" stroke="rgba(255,255,255,0.1)" />
         <circle cx="56" cy="56" r="6" fill="#ef4444" />
@@ -737,42 +755,138 @@
     `;
   }
 
+  function isLightboxOpen() {
+    return Boolean(deliverableLightbox && !deliverableLightbox.classList.contains('hidden'));
+  }
+
+  function renderLightboxContent() {
+    const ep = EPISODES[currentEpIndex];
+    const deliverables = ep?.deliverables || [];
+    const activeItem = deliverables[currentDeliverableIndex] || deliverables[0];
+    if (!ep || !activeItem || !lightboxMediaWrap) return;
+
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${currentDeliverableIndex + 1} / ${deliverables.length}`;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = activeItem.title;
+    if (lightboxCaption) lightboxCaption.textContent = activeItem.caption;
+    if (btnZoomReset) btnZoomReset.textContent = `${Math.round(lightboxZoom * 100)}%`;
+
+    const hasMultiple = deliverables.length > 1;
+    btnLightboxPrev?.classList.toggle('hidden', !hasMultiple);
+    btnLightboxNext?.classList.toggle('hidden', !hasMultiple);
+
+    const isZoomed = lightboxZoom > 1;
+    lightboxCanvas?.classList.toggle('is-zoomed', isZoomed);
+
+    if (activeItem.imageData) {
+      const sizeStyle = isZoomed
+        ? `width:${Math.round(lightboxZoom * 84)}vw;max-width:none;max-height:none;height:auto;`
+        : 'max-width:92vw;max-height:80vh;width:auto;height:auto;';
+      lightboxMediaWrap.innerHTML = `
+        <img
+          src="${activeItem.imageData}"
+          alt="${activeItem.title}"
+          draggable="false"
+          style="${sizeStyle}"
+          class="block rounded-xl shadow-2xl border border-white/10 select-none"
+        />
+      `;
+    } else {
+      const svgWidth = isZoomed ? `${Math.round(lightboxZoom * 84)}vw` : 'min(92vw, 1280px)';
+      lightboxMediaWrap.innerHTML = `
+        <div style="width:${svgWidth};max-height:${isZoomed ? 'none' : '80vh'};aspect-ratio:16 / 10;" class="rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+          ${buildDeliverableWireframeSvg(ep, activeItem)}
+        </div>
+      `;
+    }
+    lightboxMediaWrap.style.margin = 'auto';
+  }
+
+  function openDeliverableLightbox() {
+    if (!deliverableLightbox) return;
+    lightboxZoom = 1;
+    renderLightboxContent();
+    deliverableLightbox.classList.remove('hidden');
+    if (lightboxCanvas) {
+      lightboxCanvas.scrollTop = 0;
+      lightboxCanvas.scrollLeft = 0;
+    }
+  }
+
+  function closeDeliverableLightbox() {
+    deliverableLightbox?.classList.add('hidden');
+    lightboxZoom = 1;
+  }
+
+  function stepDeliverableSlide(delta) {
+    const deliverables = EPISODES[currentEpIndex]?.deliverables || [];
+    if (deliverables.length <= 1) return;
+    currentDeliverableIndex = (currentDeliverableIndex + delta + deliverables.length) % deliverables.length;
+    renderEpisodeModalBody();
+    if (isLightboxOpen()) {
+      lightboxZoom = 1;
+      renderLightboxContent();
+    }
+  }
+
   function renderEpisodeModalBody() {
     const ep = EPISODES[currentEpIndex];
     if (!ep || !modalBody) return;
     const deliverables = ep.deliverables || [];
     const activeItem = deliverables[currentDeliverableIndex] || deliverables[0];
+    if (!activeItem) return;
+
+    if (modalFooterHint) {
+      modalFooterHint.textContent = `${ep.ep} · 산출물 ${currentDeliverableIndex + 1}/${deliverables.length} · 이미지 클릭 시 전체화면 확대`;
+    }
 
     modalBody.innerHTML = `
-      <div class="grid grid-cols-1 lg:grid-cols-12 lg:h-[68vh]">
-        <!-- 좌측 (7): 산출물 이미지 뷰어 -->
-        <div class="lg:col-span-7 bg-[#090b14] border-b lg:border-b-0 lg:border-r border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-mono text-sky-400 uppercase">DELIVERABLE ${currentDeliverableIndex + 1} / ${deliverables.length}</span>
-            <button type="button" id="btnUploadDeliverable" class="px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-300 transition cursor-pointer">
-              🖼️ 이 산출물 이미지 넣기
-            </button>
+      <div class="flex flex-col lg:flex-row lg:h-full">
+        <!-- 좌측(메인): 대형 산출물 이미지 뷰어 -->
+        <div class="flex-1 min-w-0 min-h-0 bg-[#070911] border-b lg:border-b-0 ${isNotesCollapsed ? '' : 'lg:border-r'} border-white/10 p-3 sm:p-4 flex flex-col gap-3">
+          <!-- 상단 컴팩트 컨트롤 바 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono font-bold text-sky-300 shrink-0">
+                DELIVERABLE ${currentDeliverableIndex + 1} / ${deliverables.length}
+              </span>
+              <p class="text-xs sm:text-sm font-bold text-white truncate">${activeItem.title}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btnOpenLightbox" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 text-xs font-semibold text-slate-100 transition cursor-pointer" title="전체화면으로 크게 확대">
+                🔍 크게 보기
+              </button>
+              <button type="button" id="btnToggleNotes" class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full ${isNotesCollapsed ? 'bg-pink-500/20 border-pink-400/40 text-pink-200' : 'bg-white/[0.07] hover:bg-white/[0.15] border-white/15 text-slate-200'} border text-xs font-semibold transition cursor-pointer" title="우측 설명 영역 접기/펼치기">
+                ${isNotesCollapsed ? '⤡ 설명 펼치기' : '⤢ 이미지 넓게'}
+              </button>
+              <button type="button" id="btnUploadDeliverable" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-300 transition cursor-pointer">
+                🖼️ 이미지 넣기
+              </button>
+            </div>
           </div>
 
-          <div class="relative flex-1 min-h-[240px] sm:min-h-[320px] rounded-2xl overflow-hidden bg-black/50 border border-white/10 flex items-center justify-center">
+          <!-- 메인 산출물 스테이지 (최대 면적 확보 + 클릭 시 전체화면 확대) -->
+          <div id="deliverablePreviewStage" class="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-0 rounded-2xl overflow-hidden bg-[#04060c] border border-white/10 flex items-center justify-center group cursor-zoom-in">
             ${activeItem.imageData
-              ? `<img src="${activeItem.imageData}" alt="${activeItem.title}" class="w-full h-full object-contain" />`
+              ? `<img src="${activeItem.imageData}" alt="${activeItem.title}" class="w-full h-full object-contain p-1 sm:p-2 transition duration-200" />`
               : buildDeliverableWireframeSvg(ep, activeItem)
             }
+            <div class="pointer-events-none absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] font-medium text-slate-200 opacity-0 group-hover:opacity-100 transition">
+              클릭하여 전체화면 확대 🔍
+            </div>
             ${deliverables.length > 1 ? `
-              <button type="button" id="btnPrevSlide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center transition cursor-pointer" aria-label="이전 산출물">‹</button>
-              <button type="button" id="btnNextSlide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 border border-white/15 text-white flex items-center justify-center transition cursor-pointer" aria-label="다음 산출물">›</button>
+              <button type="button" id="btnPrevSlide" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-xl flex items-center justify-center transition cursor-pointer shadow-lg" aria-label="이전 산출물">‹</button>
+              <button type="button" id="btnNextSlide" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-xl flex items-center justify-center transition cursor-pointer shadow-lg" aria-label="다음 산출물">›</button>
             ` : ''}
           </div>
 
-          <div class="space-y-3">
-            <div>
-              <p class="text-sm font-bold text-white">${activeItem.title}</p>
-              <p class="text-xs text-slate-400 mt-0.5">${activeItem.caption}</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
+          <!-- 하단 캡션 & 슬라이드 탭 (컴팩트 1단 배치) -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0 pt-0.5">
+            <p class="text-xs text-slate-400 leading-relaxed min-w-0">${activeItem.caption}</p>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               ${deliverables.map((d, i) => `
-                <button type="button" data-slide-idx="${i}" class="deliverable-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${i === currentDeliverableIndex ? 'bg-sky-500/25 text-sky-200 border border-sky-400/45' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'}">
+                <button type="button" data-slide-idx="${i}" class="deliverable-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${i === currentDeliverableIndex ? 'bg-sky-500/25 text-sky-200 border border-sky-400/45' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'}">
                   ${i + 1}. ${d.title}
                 </button>
               `).join('')}
@@ -780,41 +894,50 @@
           </div>
         </div>
 
-        <!-- 우측 (5): Show Notes 안내글 (독립 스크롤) -->
-        <div class="lg:col-span-5 p-6 sm:p-7 overflow-y-auto studio-scroll space-y-6">
+        <!-- 우측: Show Notes 안내글 (컴팩트 고정 폭 + 독립 스크롤 + 접기 지원) -->
+        <aside class="${isNotesCollapsed ? 'lg:hidden' : 'lg:w-[340px] xl:w-[375px]'} w-full shrink-0 p-5 sm:p-6 overflow-y-auto studio-scroll space-y-5 bg-[#101322]">
           <div>
-            <p class="text-xs font-mono text-pink-400 tracking-wider uppercase mb-2">EPISODE SUMMARY</p>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${ep.summary}</p>
+            <p class="text-[11px] font-mono text-pink-400 tracking-wider uppercase mb-1.5">EPISODE SUMMARY</p>
+            <p class="text-sm text-slate-200 leading-relaxed">${ep.summary}</p>
             <div class="flex flex-wrap gap-1.5 mt-3">
-              ${ep.tags.map((t) => `<span class="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-xs text-sky-300">#${t}</span>`).join('')}
+              ${ep.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] text-sky-300">#${t}</span>`).join('')}
             </div>
           </div>
 
           <div class="pt-4 border-t border-white/10">
-            <h4 class="text-sm font-extrabold text-white mb-2.5">📌 핵심 정책 · 구조 설계</h4>
-            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <h4 class="text-sm font-extrabold text-white mb-2">📌 핵심 정책 · 구조 설계</h4>
+            <ul class="space-y-2 text-[13px] text-slate-300 leading-relaxed">
               ${ep.policyPoints.map((pt) => `<li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">•</span><span>${pt}</span></li>`).join('')}
             </ul>
           </div>
 
           <div class="pt-4 border-t border-white/10">
-            <h4 class="text-sm font-extrabold text-white mb-2.5">🚀 협업 · 운영 성과</h4>
-            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+            <h4 class="text-sm font-extrabold text-white mb-2">🚀 협업 · 운영 성과</h4>
+            <ul class="space-y-2 text-[13px] text-slate-300 leading-relaxed">
               ${ep.collabPoints.map((pt) => `<li class="flex items-start gap-2"><span class="text-pink-400 mt-0.5">•</span><span>${pt}</span></li>`).join('')}
             </ul>
           </div>
-        </div>
+        </aside>
       </div>
     `;
 
     modalBody.querySelector('#btnUploadDeliverable')?.addEventListener('click', () => deliverableFileInput?.click());
-    modalBody.querySelector('#btnPrevSlide')?.addEventListener('click', () => {
-      currentDeliverableIndex = (currentDeliverableIndex - 1 + deliverables.length) % deliverables.length;
+    modalBody.querySelector('#btnOpenLightbox')?.addEventListener('click', openDeliverableLightbox);
+    modalBody.querySelector('#btnToggleNotes')?.addEventListener('click', () => {
+      isNotesCollapsed = !isNotesCollapsed;
       renderEpisodeModalBody();
     });
-    modalBody.querySelector('#btnNextSlide')?.addEventListener('click', () => {
-      currentDeliverableIndex = (currentDeliverableIndex + 1) % deliverables.length;
-      renderEpisodeModalBody();
+    modalBody.querySelector('#deliverablePreviewStage')?.addEventListener('click', (e) => {
+      if (e.target.closest('#btnPrevSlide') || e.target.closest('#btnNextSlide')) return;
+      openDeliverableLightbox();
+    });
+    modalBody.querySelector('#btnPrevSlide')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepDeliverableSlide(-1);
+    });
+    modalBody.querySelector('#btnNextSlide')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepDeliverableSlide(1);
     });
     modalBody.querySelectorAll('.deliverable-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -841,6 +964,7 @@
   }
 
   function closeEpisodeModal() {
+    closeDeliverableLightbox();
     episodeModal?.classList.add('hidden');
   }
 
@@ -853,12 +977,67 @@
       if (ep?.deliverables?.[currentDeliverableIndex]) {
         ep.deliverables[currentDeliverableIndex].imageData = ev.target?.result;
         renderEpisodeModalBody();
+        if (isLightboxOpen()) renderLightboxContent();
         showToast('🖼️ 산출물 이미지가 미리보기에 적용되었습니다.');
       }
     };
     reader.readAsDataURL(file);
     e.target.value = '';
   });
+
+  // 라이트박스 줌 / 슬라이드 / 드래그 패닝 컨트롤
+  function setLightboxZoom(nextZoom) {
+    lightboxZoom = Math.min(3, Math.max(1, nextZoom));
+    renderLightboxContent();
+  }
+
+  btnZoomIn?.addEventListener('click', () => {
+    const next = ZOOM_STEPS.find((z) => z > lightboxZoom) || 3;
+    setLightboxZoom(next);
+  });
+  btnZoomOut?.addEventListener('click', () => {
+    const prev = [...ZOOM_STEPS].reverse().find((z) => z < lightboxZoom) || 1;
+    setLightboxZoom(prev);
+  });
+  btnZoomReset?.addEventListener('click', () => setLightboxZoom(1));
+  btnCloseLightbox?.addEventListener('click', closeDeliverableLightbox);
+  btnLightboxPrev?.addEventListener('click', () => stepDeliverableSlide(-1));
+  btnLightboxNext?.addEventListener('click', () => stepDeliverableSlide(1));
+
+  deliverableLightbox?.addEventListener('click', (e) => {
+    if (e.target === lightboxCanvas) closeDeliverableLightbox();
+  });
+
+  // 확대 상태에서 마우스 드래그로 캔버스 이동
+  if (lightboxCanvas) {
+    let isDraggingCanvas = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startScrollLeft = 0;
+    let startScrollTop = 0;
+
+    lightboxCanvas.addEventListener('mousedown', (e) => {
+      if (lightboxZoom <= 1) return;
+      isDraggingCanvas = true;
+      lightboxCanvas.classList.add('is-dragging');
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startScrollLeft = lightboxCanvas.scrollLeft;
+      startScrollTop = lightboxCanvas.scrollTop;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingCanvas) return;
+      lightboxCanvas.scrollLeft = startScrollLeft - (e.clientX - dragStartX);
+      lightboxCanvas.scrollTop = startScrollTop - (e.clientY - dragStartY);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDraggingCanvas) return;
+      isDraggingCanvas = false;
+      lightboxCanvas.classList.remove('is-dragging');
+    });
+  }
 
   btnCloseModal?.addEventListener('click', closeEpisodeModal);
   episodeModal?.addEventListener('click', (e) => {
@@ -868,8 +1047,28 @@
   btnNextEp?.addEventListener('click', () => openEpisodeModal(currentEpIndex + 1));
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && episodeModal && !episodeModal.classList.contains('hidden')) {
-      closeEpisodeModal();
+    const isModalOpen = Boolean(episodeModal && !episodeModal.classList.contains('hidden'));
+    if (!isModalOpen) return;
+
+    if (e.key === 'Escape') {
+      if (isLightboxOpen()) {
+        closeDeliverableLightbox();
+      } else {
+        closeEpisodeModal();
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowLeft') {
+      stepDeliverableSlide(-1);
+    } else if (e.key === 'ArrowRight') {
+      stepDeliverableSlide(1);
+    } else if (isLightboxOpen() && (e.key === '+' || e.key === '=')) {
+      const next = ZOOM_STEPS.find((z) => z > lightboxZoom) || 3;
+      setLightboxZoom(next);
+    } else if (isLightboxOpen() && e.key === '-') {
+      const prev = [...ZOOM_STEPS].reverse().find((z) => z < lightboxZoom) || 1;
+      setLightboxZoom(prev);
     }
   });
 
