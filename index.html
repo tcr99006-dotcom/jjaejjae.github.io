@@ -285,145 +285,22 @@
       </div>
 
       <!-- 풀블리드 히어로 비주얼 레이어 (서브 메뉴 이동 시 우측 하단 PIP 창으로 축소됨) -->
-      <div id="heroStageLayer" class="overflow-hidden group" title="클릭하면 스튜디오 메인으로 돌아갑니다">
-        <!-- 1) 기본 내장 심슨풍 스튜디오 씬 (영상/이미지 로드 실패 시에만 폴백 표시) -->
-        <svg id="simpsonFallbackSvg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" class="hidden w-full h-full block transition duration-500 mood-original" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="curtainBase" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b1021" />
-              <stop offset="100%" stop-color="#070a15" />
-            </linearGradient>
-            <radialGradient id="neonCyanGlow" cx="35%" cy="28%" r="36%">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="neonPinkGlow" cx="55%" cy="28%" r="34%">
-              <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="neonStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#f472b6" />
-              <stop offset="48%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#f472b6" />
-            </linearGradient>
-            <linearGradient id="glassTable" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92" />
-            </linearGradient>
-            <filter id="neonBlur" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          <!-- 배경 암막 커튼 -->
-          <rect width="1200" height="800" fill="url(#curtainBase)" />
-          <g stroke="#151d36" stroke-width="4" opacity="0.75">
-            <line x1="65" y1="0" x2="65" y2="620" />
-            <line x1="145" y1="0" x2="145" y2="620" />
-            <line x1="225" y1="0" x2="225" y2="620" />
-            <line x1="305" y1="0" x2="305" y2="620" />
-            <line x1="385" y1="0" x2="385" y2="620" />
-            <line x1="465" y1="0" x2="465" y2="620" />
-            <line x1="545" y1="0" x2="545" y2="620" />
-            <line x1="625" y1="0" x2="625" y2="620" />
-            <line x1="705" y1="0" x2="705" y2="620" />
-            <line x1="785" y1="0" x2="785" y2="620" />
-            <line x1="865" y1="0" x2="865" y2="620" />
-            <line x1="945" y1="0" x2="945" y2="620" />
-            <line x1="1025" y1="0" x2="1025" y2="620" />
-          </g>
-          <!-- 우측 벽면 -->
-          <rect x="1055" y="0" width="145" height="800" fill="#232946" opacity="0.65" />
-
-          <!-- 커튼 위 네온 글로우 -->
-          <rect width="1200" height="800" fill="url(#neonCyanGlow)" />
-          <rect width="1200" height="800" fill="url(#neonPinkGlow)" />
-
-          <!-- SHIN JAEHO 네온사인 -->
-          <g filter="url(#neonBlur)">
-            <text x="475" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="78" letter-spacing="6" fill="none" stroke="url(#neonStroke)" stroke-width="5">SHIN JAEHO</text>
-            <text x="475" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="78" letter-spacing="6" fill="#ffffff" opacity="0.88">SHIN JAEHO</text>
-          </g>
-
-          <!-- 스튜디오 의자 등받이 -->
-          <path d="M975 430 Q1140 435 1125 600 L1080 800 L930 800 Z" fill="#4b3f44" stroke="#0b0d14" stroke-width="5" />
-
-          <!-- 심슨풍 캐릭터 (우측 중심, 좌측을 보며 말하는 3/4 구도) -->
-          <g stroke="#0b0d14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-            <!-- 상체 블랙 반팔 -->
-            <path d="M775 412 C795 375 840 356 895 356 C965 356 1055 380 1078 455 L1085 695 L745 695 L750 475 Z" fill="#1b1d24" />
-            <!-- 오른팔 (제스처 팔) -->
-            <path d="M800 545 C825 570 865 568 898 545 C905 512 908 492 918 494 C928 496 926 525 922 548 C935 552 942 565 930 578 C912 595 858 606 815 595 Z" fill="#ffd90f" />
-            <!-- 왼팔 (테이블 위) -->
-            <path d="M1000 500 L1045 655 L970 670 L945 550 Z" fill="#ffd90f" />
-            <!-- 목 -->
-            <path d="M880 310 L955 310 L962 378 C930 400 895 395 876 372 Z" fill="#ffd90f" />
-            <!-- 얼굴 -->
-            <path d="M842 200 C835 255 838 315 868 334 C895 352 955 344 978 308 C995 278 998 220 978 182 C954 148 860 155 842 200 Z" fill="#ffd90f" />
-            <!-- 귀 -->
-            <path d="M976 248 C996 244 1004 268 986 286 C978 292 970 288 968 282" fill="#ffd90f" />
-            <!-- 심슨풍 눈 (흰자 + 동공) -->
-            <ellipse cx="866" cy="248" rx="19" ry="15" fill="#ffffff" />
-            <circle cx="862" cy="248" r="4" fill="#0b0d14" />
-            <ellipse cx="916" cy="252" rx="20" ry="15" fill="#ffffff" />
-            <circle cx="911" cy="252" r="4" fill="#0b0d14" />
-            <!-- 눈썹 -->
-            <path d="M848 224 Q866 218 880 223" fill="none" stroke-width="5" />
-            <path d="M898 225 Q918 218 938 225" fill="none" stroke-width="5" />
-            <!-- 코 & 미소 -->
-            <path d="M876 262 C856 272 856 288 876 290" fill="#ffd90f" />
-            <path d="M862 312 Q896 322 924 306" fill="none" stroke-width="4.5" />
-            <!-- 5:5 가르마 다크 브라운 웨이브 헤어 -->
-            <path d="M840 205 C824 180 830 144 868 136 C882 115 928 106 966 126 C1004 146 1020 192 998 242 L982 240 C985 205 972 184 944 176 C920 168 905 152 895 142 C886 168 866 190 840 205 Z" fill="#3a2c24" />
-          </g>
-
-          <!-- 전경 유리 테이블 -->
-          <path d="M0 572 Q360 515 760 595 L1035 800 L0 800 Z" fill="url(#glassTable)" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="3" />
-
-          <!-- 테이블 위 소품: 흰색 텀블러 -->
-          <g stroke="#0b0d14" stroke-width="4">
-            <rect x="424" y="458" width="52" height="128" rx="16" fill="#e2e8f0" />
-            <rect x="434" y="446" width="32" height="16" rx="4" fill="#334155" />
-          </g>
-
-          <!-- 테이블 위 소품: 블랙 노트 & 펜 -->
-          <g stroke="#0b0d14" stroke-width="4">
-            <polygon points="442,606 588,576 668,618 522,656" fill="#1e2433" />
-            <line x1="510" y1="590" x2="575" y2="612" stroke="#475569" stroke-width="7" stroke-linecap="round" />
-          </g>
-
-          <!-- 탁상형 팟캐스트 스탠드 마이크 (Shure SM7B 스타일) -->
-          <g stroke="#0b0d14" stroke-width="4.5" stroke-linejoin="round">
-            <ellipse cx="662" cy="645" rx="68" ry="20" fill="#272c38" />
-            <rect x="652" y="476" width="20" height="165" rx="6" fill="#374151" />
-            <path d="M620 492 L748 424" stroke="#374151" stroke-width="14" stroke-linecap="round" />
-            <g transform="translate(760, 422) rotate(28)">
-              <rect x="-26" y="-70" width="52" height="120" rx="22" fill="#334155" />
-              <rect x="-26" y="-70" width="52" height="44" rx="20" fill="#1e293b" />
-            </g>
-          </g>
-        </svg>
-
-        <!-- 2) 커스텀 이미지 레이어 (직접 이미지 파일 선택/드래그 시에만 표시) -->
+      <div id="heroStageLayer" class="overflow-hidden group bg-[#080a12]" title="클릭하면 스튜디오 메인으로 돌아갑니다">
+        <!-- 1) 커스텀 이미지 레이어 (직접 이미지 파일 선택/드래그 시에만 표시) -->
         <img
           id="heroStudioImg"
           src=""
           alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼"
+          style="display:none;"
           class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
         />
 
-        <!-- 3) 메인 스튜디오 배경 동영상 (초기 접속 시 ver0.2.mp4 즉시 표시·자동 반복 재생) -->
+        <!-- 2) 메인 스튜디오 배경 동영상 (초기 1회 소리 재생 후 2회차부터 자동 음소거 반복) -->
         <video
           id="heroStudioVideo"
-          src="./ver0.2.mp4"
+          src="./ver0.3.mp4"
           preload="auto"
           autoplay
-          loop
-          muted
           playsinline
           class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
         ></video>
@@ -578,7 +455,6 @@
     const HERO_VIDEO_STORE = 'hero_media';
     const HERO_VIDEO_KEY = 'hero_video_blob';
 
-    const simpsonFallbackSvg = document.getElementById('simpsonFallbackSvg');
     const heroStudioImg = document.getElementById('heroStudioImg');
     const heroStudioVideo = document.getElementById('heroStudioVideo');
     const heroFileInput = document.getElementById('heroFileInput');
@@ -588,11 +464,50 @@
 
     let isPlaying = true;
     let currentVideoObjectUrl = null;
+    let hasCompletedFirstPlay = false;
+    let userToggledMute = false;
+    let waitingForFirstInteractionUnmute = false;
 
     function updateVideoMuteButton() {
       if (!btnToggleVideoMute || !heroStudioVideo) return;
       btnToggleVideoMute.textContent = heroStudioVideo.muted ? '🔇 음소거' : '🔊 소리 켜짐';
     }
+
+    // 첫 1회 재생 시 소리 켜기 시도 (브라우저 정책으로 차단 시 음소거로 먼저 재생 후 첫 터치/클릭 시 1회 소리 활성화)
+    function playHeroVideoWithFirstSoundRule() {
+      if (!heroStudioVideo || !isPlaying) return;
+      if (!hasCompletedFirstPlay && !userToggledMute) {
+        heroStudioVideo.muted = false;
+        updateVideoMuteButton();
+        const playPromise = heroStudioVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            heroStudioVideo.muted = true;
+            waitingForFirstInteractionUnmute = true;
+            updateVideoMuteButton();
+            heroStudioVideo.play().catch(() => {});
+          });
+        }
+      } else {
+        heroStudioVideo.play().catch(() => {});
+      }
+    }
+
+    function handleFirstUserInteractionForAudio(e) {
+      if (e.target && e.target.closest && e.target.closest('#btnToggleVideoMute')) return;
+      if (!waitingForFirstInteractionUnmute || hasCompletedFirstPlay || userToggledMute) return;
+      if (!heroStudioVideo || heroStudioVideo.classList.contains('hidden')) return;
+      waitingForFirstInteractionUnmute = false;
+      heroStudioVideo.muted = false;
+      updateVideoMuteButton();
+      if (isPlaying) {
+        heroStudioVideo.play().catch(() => {});
+      }
+      window.removeEventListener('pointerdown', handleFirstUserInteractionForAudio);
+      window.removeEventListener('keydown', handleFirstUserInteractionForAudio);
+    }
+    window.addEventListener('pointerdown', handleFirstUserInteractionForAudio);
+    window.addEventListener('keydown', handleFirstUserInteractionForAudio);
 
     function openHeroVideoDb() {
       return new Promise((resolve, reject) => {
@@ -650,8 +565,8 @@
       }
       btnToggleVideoMute?.classList.add('hidden');
       heroStudioImg.src = src;
+      heroStudioImg.style.display = '';
       heroStudioImg.classList.remove('hidden');
-      simpsonFallbackSvg?.classList.add('hidden');
     }
 
     function showRealHeroVideo(source) {
@@ -669,18 +584,20 @@
       }
       if (!nextSrc) return;
 
-      heroStudioImg?.classList.add('hidden');
-      simpsonFallbackSvg?.classList.add('hidden');
+      hasCompletedFirstPlay = false;
+      userToggledMute = false;
+      waitingForFirstInteractionUnmute = false;
+      if (heroStudioImg) {
+        heroStudioImg.style.display = 'none';
+        heroStudioImg.classList.add('hidden');
+      }
       heroStudioVideo.src = nextSrc;
       heroStudioVideo.classList.remove('hidden');
       btnToggleVideoMute?.classList.remove('hidden');
-      updateVideoMuteButton();
-      if (isPlaying) {
-        heroStudioVideo.play().catch(() => {});
-      }
+      playHeroVideoWithFirstSoundRule();
     }
 
-    // 초기 접속 시 ver0.2.mp4를 최우선 표시하고, 영상 로드 실패 시에만 기본 SVG로 폴백
+    // 초기 접속 시 ver0.2.mp4를 바로 재생 (첫 1회만 유성, 종료 후 2회차부터 자동 음소거 반복)
     if (heroStudioVideo) {
       heroStudioVideo.addEventListener('loadedmetadata', () => {
         if (heroStudioVideo.videoWidth && heroStudioVideo.videoHeight && studioStage) {
@@ -688,11 +605,27 @@
         }
       });
       heroStudioVideo.addEventListener('loadeddata', () => {
-        heroStudioImg?.classList.add('hidden');
-        simpsonFallbackSvg?.classList.add('hidden');
+        if (heroStudioImg) {
+          heroStudioImg.style.display = 'none';
+          heroStudioImg.classList.add('hidden');
+        }
         heroStudioVideo.classList.remove('hidden');
         btnToggleVideoMute?.classList.remove('hidden');
-        updateVideoMuteButton();
+        playHeroVideoWithFirstSoundRule();
+      });
+      heroStudioVideo.addEventListener('ended', () => {
+        if (!hasCompletedFirstPlay) {
+          hasCompletedFirstPlay = true;
+          waitingForFirstInteractionUnmute = false;
+          if (!userToggledMute) {
+            heroStudioVideo.muted = true;
+            updateVideoMuteButton();
+          }
+        }
+        heroStudioVideo.currentTime = 0;
+        if (isPlaying) {
+          heroStudioVideo.play().catch(() => {});
+        }
       });
       heroStudioVideo.addEventListener('error', async () => {
         heroStudioVideo.classList.add('hidden');
@@ -710,7 +643,6 @@
             return;
           }
         } catch (e) {}
-        fallbackToSvgHero();
       });
     }
 
@@ -720,16 +652,6 @@
           studioStage.style.setProperty('--hero-aspect', `${heroStudioImg.naturalWidth} / ${heroStudioImg.naturalHeight}`);
         }
       });
-    }
-
-    function fallbackToSvgHero() {
-      heroStudioImg?.classList.add('hidden');
-      if (heroStudioVideo) {
-        heroStudioVideo.pause();
-        heroStudioVideo.classList.add('hidden');
-      }
-      btnToggleVideoMute?.classList.add('hidden');
-      simpsonFallbackSvg?.classList.remove('hidden');
     }
 
     // 이미지 경량 압축 후 캐시 저장 (localStorage 용량 초과 방지)
@@ -796,6 +718,8 @@
 
     btnToggleVideoMute?.addEventListener('click', () => {
       if (!heroStudioVideo) return;
+      userToggledMute = true;
+      waitingForFirstInteractionUnmute = false;
       heroStudioVideo.muted = !heroStudioVideo.muted;
       updateVideoMuteButton();
       showToast(heroStudioVideo.muted ? '🔇 배경 영상 소리를 껐습니다.' : '🔊 배경 영상 소리를 켰습니다.');
@@ -833,7 +757,7 @@
           b.classList.toggle('text-slate-300', !active);
           b.classList.toggle('font-medium', !active);
         });
-        [simpsonFallbackSvg, heroStudioImg, heroStudioVideo].forEach((el) => {
+        [heroStudioImg, heroStudioVideo].forEach((el) => {
           if (!el) return;
           el.classList.remove('mood-original', 'mood-midnight', 'mood-vivid');
           el.classList.add(`mood-${mood}`);
