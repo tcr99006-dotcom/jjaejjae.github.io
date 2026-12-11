@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,8 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
   <!-- 분리된 커스텀 스타일시트 -->
   <link rel="stylesheet" href="./styles.css" />
@@ -23,17 +23,20 @@
   <script defer src="./data.js"></script>
   <script defer src="./app.js"></script>
 </head>
+
 <body class="bg-[#080a12] text-slate-100 antialiased selection:bg-sky-400/30 selection:text-white">
   <div class="min-h-screen lg:h-screen flex flex-col lg:flex-row overflow-x-hidden lg:overflow-hidden">
 
     <!-- =================================================================== -->
     <!-- 좌측 사이드바: 팟캐스트 방송 스위처 메뉴 & 미니 플레이어 -->
     <!-- =================================================================== -->
-    <aside class="w-full lg:w-[290px] xl:w-[312px] shrink-0 bg-[#0a0c16]/95 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-6 z-30">
+    <aside
+      class="w-full lg:w-[290px] xl:w-[312px] shrink-0 bg-[#0a0c16]/95 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-white/10 p-5 sm:p-6 flex flex-col justify-between gap-6 z-30">
       <!-- 상단: 채널 브랜드 & ON AIR 상태 -->
       <div class="space-y-6">
         <div class="flex items-center justify-between gap-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/35 text-[11px] font-mono font-bold text-red-400 tracking-wider">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/35 text-[11px] font-mono font-bold text-red-400 tracking-wider">
             <span class="w-2 h-2 rounded-full bg-red-500 onair-dot"></span>
             ON AIR · STUDIO
           </div>
@@ -54,7 +57,8 @@
 
         <!-- 메뉴 네비게이션 (멀티캠 스위처) -->
         <nav class="space-y-1.5" aria-label="포트폴리오 메뉴">
-          <button type="button" data-menu="home" class="nav-item active w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
+          <button type="button" data-menu="home"
+            class="nav-item active w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
             <span class="flex items-center gap-3">
               <span class="text-[11px] font-mono text-sky-400">00</span>
               <span class="text-sm font-bold">STUDIO HOME</span>
@@ -62,7 +66,8 @@
             <span class="text-[10px] font-mono text-slate-400">CAM 01</span>
           </button>
 
-          <button type="button" data-menu="about" class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
+          <button type="button" data-menu="about"
+            class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
             <span class="flex items-center gap-3">
               <span class="text-[11px] font-mono text-sky-400">01</span>
               <span class="text-sm font-bold">HOST PROFILE</span>
@@ -70,7 +75,8 @@
             <span class="text-[10px] font-mono text-slate-500">CAM 02</span>
           </button>
 
-          <button type="button" data-menu="episodes" class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
+          <button type="button" data-menu="episodes"
+            class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
             <span class="flex items-center gap-3">
               <span class="text-[11px] font-mono text-pink-400">02</span>
               <span class="text-sm font-bold">EPISODES (07)</span>
@@ -78,7 +84,8 @@
             <span class="text-[10px] font-mono text-slate-500">CAM 03</span>
           </button>
 
-          <button type="button" data-menu="contact" class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
+          <button type="button" data-menu="contact"
+            class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
             <span class="flex items-center gap-3">
               <span class="text-[11px] font-mono text-amber-400">03</span>
               <span class="text-sm font-bold">GUESTBOOK</span>
@@ -95,12 +102,9 @@
             <p class="text-[10px] font-mono text-pink-400 tracking-wider uppercase">NOW PLAYING</p>
             <p id="nowPlayingTitle" class="text-xs font-bold text-white truncate mt-0.5">EP.07 X815 마이데이터 정책</p>
           </div>
-          <button
-            type="button"
-            id="btnTogglePlay"
+          <button type="button" id="btnTogglePlay"
             class="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-sky-400 to-pink-500 text-slate-950 flex items-center justify-center hover:opacity-90 transition cursor-pointer shadow-md"
-            aria-label="재생 또는 일시정지"
-          >
+            aria-label="재생 또는 일시정지">
             <!-- 일시정지 아이콘 -->
             <svg id="iconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
               <rect x="6" y="5" width="4" height="14" rx="1"></rect>
@@ -131,48 +135,43 @@
     <!-- =================================================================== -->
     <!-- 우측 메인 스테이지: 멀티캠 전환 + 심슨 PIP + 서브 채널 뷰 -->
     <!-- =================================================================== -->
-    <main id="studioStage" class="studio-home-mobile relative flex-1 lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18] mb-20 lg:mb-0">
+    <main id="studioStage"
+      class="studio-home-mobile relative flex-1 lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18] mb-20 lg:mb-0">
 
       <!-- 방송 컷 전환 플래시 오버레이 -->
       <div id="camCutFlash" class="pointer-events-none absolute inset-0 z-50 bg-sky-200 opacity-0"></div>
 
       <!-- 서브 페이지 배경용 암막 커튼 질감 레이어 (공간 통일감 유지) -->
-      <div id="subStageBackdrop" class="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 studio-curtain">
+      <div id="subStageBackdrop"
+        class="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 studio-curtain">
         <div class="absolute inset-0 bg-[#070912]/80"></div>
       </div>
 
       <!-- 풀블리드 히어로 비주얼 레이어 (서브 메뉴 이동 시 우측 하단 PIP 창으로 축소됨) -->
       <div id="heroStageLayer" class="overflow-hidden group bg-[#080a12]" title="클릭하면 스튜디오 메인으로 돌아갑니다">
         <!-- 1) 커스텀 이미지 레이어 (직접 이미지 파일 선택/드래그 시에만 표시) -->
-        <img
-          id="heroStudioImg"
-          src=""
-          alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼"
-          style="display:none;"
-          class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
-        />
+        <img id="heroStudioImg" src="" alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼" style="display:none;"
+          class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original" />
 
         <!-- 2) 메인 스튜디오 배경 동영상 (초기 1회 소리 재생 후 2회차부터 자동 음소거 반복) -->
-        <video
-          id="heroStudioVideo"
-          src="./ver0.4.mp4"
-          preload="auto"
-          autoplay
-          playsinline
-          class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"
-        ></video>
+        <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" autoplay playsinline
+          class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"></video>
 
         <!-- 좌측 메뉴와 자연스럽게 이어지는 소프트 페이드 + 상하단 비네팅 -->
-        <div id="heroVignette" class="pointer-events-none absolute inset-0 studio-vignette transition-opacity duration-300"></div>
+        <div id="heroVignette"
+          class="pointer-events-none absolute inset-0 studio-vignette transition-opacity duration-300"></div>
 
         <!-- PIP 모드 전용 미니 배지 & 복귀 안내 오버레이 -->
-        <div id="pipOverlayUi" class="hidden absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45 flex flex-col justify-between p-2.5">
+        <div id="pipOverlayUi"
+          class="hidden absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45 flex flex-col justify-between p-2.5">
           <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-white">
+            <span
+              class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-white">
               <span class="w-1.5 h-1.5 rounded-full bg-red-500 onair-dot"></span>
               CAM 01 · LIVE
             </span>
-            <span class="text-[10px] font-mono text-sky-300 bg-black/60 px-2 py-0.5 rounded-full border border-sky-400/30 opacity-85 group-hover:opacity-100">
+            <span
+              class="text-[10px] font-mono text-sky-300 bg-black/60 px-2 py-0.5 rounded-full border border-sky-400/30 opacity-85 group-hover:opacity-100">
               전체화면 ↗
             </span>
           </div>
@@ -188,19 +187,18 @@
       <!-- 상단 멀티캠 스위처 메타 바 -->
       <header class="relative z-20 shrink-0 flex items-center justify-between gap-3 px-6 sm:px-10 pt-5 pb-3">
         <div class="flex items-center gap-2.5">
-          <div class="text-[11px] font-mono text-slate-200 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <div
+            class="text-[11px] font-mono text-slate-200 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
             <span id="camStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="camLabel">CAM 01 · STUDIO LIVE</span>
           </div>
-          <button
-            type="button"
-            id="btnBackToStudio"
-            class="hidden text-[11px] font-mono text-sky-300 hover:text-white bg-sky-500/15 hover:bg-sky-500/25 px-3 py-1.5 rounded-full border border-sky-400/30 transition cursor-pointer"
-          >
+          <button type="button" id="btnBackToStudio"
+            class="hidden text-[11px] font-mono text-sky-300 hover:text-white bg-sky-500/15 hover:bg-sky-500/25 px-3 py-1.5 rounded-full border border-sky-400/30 transition cursor-pointer">
             ← CAM 01 복귀
           </button>
         </div>
-        <div class="text-[11px] font-mono text-slate-300/85 hidden sm:block bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+        <div
+          class="text-[11px] font-mono text-slate-300/85 hidden sm:block bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
           SHIN JAEHO · PRODUCT &amp; SYSTEM PLANNER
         </div>
       </header>
@@ -208,36 +206,35 @@
       <!-- ================================================================= -->
       <!-- 1-Depth 서브 채널 뷰 (우측 화면 전환 영역: HOST / EPISODES / GUESTBOOK) -->
       <!-- ================================================================= -->
-      <section id="subStageView" class="hidden relative z-10 flex-1 min-h-0 overflow-y-auto studio-scroll px-6 sm:px-10 pt-3 pb-28">
+      <section id="subStageView"
+        class="hidden relative z-10 flex-1 min-h-0 overflow-y-auto studio-scroll px-6 sm:px-10 pt-3 pb-28">
         <div id="subStageContent" class="max-w-5xl mx-auto"></div>
       </section>
 
       <!-- ================================================================= -->
       <!-- 2-Depth 프로젝트 상세 모달 (좌측 대형 산출물 뷰어 / 우측 Show Notes) -->
       <!-- ================================================================= -->
-      <div
-        id="episodeModal"
+      <div id="episodeModal"
         class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-2 sm:p-3 lg:p-4 flex items-center justify-center overflow-y-auto"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-      >
-        <div class="w-full max-w-[1600px] h-[94vh] max-h-[94vh] rounded-2xl sm:rounded-3xl bg-[#101322] border border-white/15 shadow-2xl overflow-hidden my-auto flex flex-col">
+        role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div
+          class="w-full max-w-[1600px] h-[94vh] max-h-[94vh] rounded-2xl sm:rounded-3xl bg-[#101322] border border-white/15 shadow-2xl overflow-hidden my-auto flex flex-col">
           <!-- 모달 헤더 (컴팩트 구성으로 산출물 세로 공간 극대화) -->
-          <div class="px-4 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-sky-500/15 via-pink-500/10 to-transparent border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
+          <div
+            class="px-4 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-sky-500/15 via-pink-500/10 to-transparent border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                <span id="modalEpBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">EP.07</span>
-                <span id="modalMeta" class="text-xs font-mono text-slate-300 truncate">(주)핀테크 · 사업기획팀 과장(PO) · 2025.04–2026.09</span>
+                <span id="modalEpBadge"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">EP.07</span>
+                <span id="modalMeta" class="text-xs font-mono text-slate-300 truncate">(주)핀테크 · 사업기획팀 과장(PO) ·
+                  2025.04–2026.09</span>
               </div>
-              <h2 id="modalTitle" class="text-lg sm:text-xl font-black text-white leading-snug line-clamp-2 sm:truncate">프로젝트 제목</h2>
+              <h2 id="modalTitle"
+                class="text-lg sm:text-xl font-black text-white leading-snug line-clamp-2 sm:truncate">프로젝트 제목</h2>
             </div>
-            <button
-              type="button"
-              id="btnCloseModal"
+            <button type="button" id="btnCloseModal"
               class="w-9 h-9 shrink-0 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer"
-              aria-label="상세 팝업 닫기"
-            >
+              aria-label="상세 팝업 닫기">
               ✕
             </button>
           </div>
@@ -249,22 +246,17 @@
           <input type="file" id="deliverableFileInput" accept="image/*" class="hidden" />
 
           <!-- 모달 푸터 (이전/다음 에피소드 네비게이션) -->
-          <div class="px-4 sm:px-6 py-2.5 sm:py-3 bg-black/40 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
-            <button
-              type="button"
-              id="btnPrevEp"
-              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
-            >
+          <div
+            class="px-4 sm:px-6 py-2.5 sm:py-3 bg-black/40 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
+            <button type="button" id="btnPrevEp"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer">
               ← 이전 에피소드
             </button>
             <p id="modalFooterHint" class="hidden md:block text-xs font-mono text-slate-400 truncate">
               이미지를 클릭하면 전체화면으로 크게 확대해 볼 수 있습니다 · ←/→ 산출물 전환
             </p>
-            <button
-              type="button"
-              id="btnNextEp"
-              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer"
-            >
+            <button type="button" id="btnNextEp"
+              class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer">
               다음 에피소드 →
             </button>
           </div>
@@ -274,17 +266,15 @@
       <!-- ================================================================= -->
       <!-- 3-Depth 산출물 전체화면 확대 뷰어 (라이트박스 + 배율 줌) -->
       <!-- ================================================================= -->
-      <div
-        id="deliverableLightbox"
-        class="hidden fixed inset-0 z-[60] bg-[#05070e]/95 backdrop-blur-xl flex flex-col"
-        role="dialog"
-        aria-modal="true"
-        aria-label="산출물 전체화면 확대 보기"
-      >
+      <div id="deliverableLightbox" class="hidden fixed inset-0 z-[60] bg-[#05070e]/95 backdrop-blur-xl flex flex-col"
+        role="dialog" aria-modal="true" aria-label="산출물 전체화면 확대 보기">
         <!-- 상단 툴바 -->
-        <div class="px-4 sm:px-6 py-3 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div
+          class="px-4 sm:px-6 py-3 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div class="min-w-0 flex items-center gap-2.5">
-            <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">1 / 2</span>
+            <span id="lightboxCounter"
+              class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">1
+              / 2</span>
             <div class="min-w-0">
               <p id="lightboxTitle" class="text-sm sm:text-base font-bold text-white truncate">산출물 제목</p>
               <p id="lightboxCaption" class="text-xs text-slate-400 truncate">산출물 설명</p>
@@ -292,16 +282,19 @@
           </div>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div class="inline-flex items-center rounded-xl bg-white/[0.06] border border-white/10 p-0.5">
-              <button type="button" id="btnZoomOut" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer" title="축소">−</button>
-              <button type="button" id="btnZoomReset" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-xs font-mono font-semibold text-sky-300 min-w-[54px] transition cursor-pointer" title="화면 맞춤">100%</button>
-              <button type="button" id="btnZoomIn" class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer" title="확대">+</button>
+              <button type="button" id="btnZoomOut"
+                class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer"
+                title="축소">−</button>
+              <button type="button" id="btnZoomReset"
+                class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-xs font-mono font-semibold text-sky-300 min-w-[54px] transition cursor-pointer"
+                title="화면 맞춤">100%</button>
+              <button type="button" id="btnZoomIn"
+                class="px-2.5 py-1 rounded-lg hover:bg-white/10 text-sm font-bold text-slate-200 transition cursor-pointer"
+                title="확대">+</button>
             </div>
-            <button
-              type="button"
-              id="btnCloseLightbox"
+            <button type="button" id="btnCloseLightbox"
               class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer"
-              aria-label="확대 보기 닫기"
-            >
+              aria-label="확대 보기 닫기">
               ✕
             </button>
           </div>
@@ -309,64 +302,56 @@
 
         <!-- 확대 캔버스 영역 -->
         <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-          <div id="lightboxCanvas" class="lightbox-canvas w-full h-full overflow-auto studio-scroll flex items-center justify-center p-4 sm:p-8">
-            <div id="lightboxMediaWrap" class="flex items-center justify-center transition-transform duration-150"></div>
+          <div id="lightboxCanvas"
+            class="lightbox-canvas w-full h-full overflow-auto studio-scroll flex items-center justify-center p-4 sm:p-8">
+            <div id="lightboxMediaWrap" class="flex items-center justify-center transition-transform duration-150">
+            </div>
           </div>
 
-          <button
-            type="button"
-            id="btnLightboxPrev"
+          <button type="button" id="btnLightboxPrev"
             class="hidden absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-2xl flex items-center justify-center transition cursor-pointer shadow-xl"
-            aria-label="이전 산출물"
-          >
+            aria-label="이전 산출물">
             ‹
           </button>
-          <button
-            type="button"
-            id="btnLightboxNext"
+          <button type="button" id="btnLightboxNext"
             class="hidden absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 border border-white/20 text-white text-2xl flex items-center justify-center transition cursor-pointer shadow-xl"
-            aria-label="다음 산출물"
-          >
+            aria-label="다음 산출물">
             ›
           </button>
         </div>
       </div>
 
       <!-- 상태 알림 토스트 (복사/문의 확인용) -->
-      <div
-        id="studioToast"
-        role="status"
-        aria-live="polite"
-        class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-sky-400/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition duration-200"
-      ></div>
+      <div id="studioToast" role="status" aria-live="polite"
+        class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-sky-400/40 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition duration-200">
+      </div>
 
       <!-- ================================================================= -->
       <!-- 우측 하단 스튜디오 무드 & 배경 미디어(이미지/영상) 교체 컨트롤 바 -->
       <!-- ================================================================= -->
-      <div class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 bg-[#0d0e18]/92 backdrop-blur-lg border border-white/15 rounded-full px-3 sm:px-3.5 py-2 shadow-xl overflow-x-auto">
+      <div
+        class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 bg-[#0d0e18]/92 backdrop-blur-lg border border-white/15 rounded-full px-3 sm:px-3.5 py-2 shadow-xl overflow-x-auto">
         <span class="text-[11px] font-mono text-slate-400 hidden sm:inline whitespace-nowrap">MOOD</span>
-        <button type="button" data-mood="original" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-white cursor-pointer transition">원본</button>
-        <button type="button" data-mood="midnight" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">심야</button>
-        <button type="button" data-mood="vivid" class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">선명</button>
+        <button type="button" data-mood="original"
+          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-white cursor-pointer transition">원본</button>
+        <button type="button" data-mood="midnight"
+          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">심야</button>
+        <button type="button" data-mood="vivid"
+          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">선명</button>
         <span class="w-px h-4 bg-white/15 mx-0.5 shrink-0"></span>
-        <button
-          type="button"
-          id="btnToggleVideoMute"
+        <button type="button" id="btnToggleVideoMute"
           class="hidden whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 cursor-pointer transition"
-          title="배경 영상 소리 켜기/끄기"
-        >
+          title="배경 영상 소리 켜기/끄기">
           🔇 음소거
         </button>
-        <button
-          type="button"
-          id="btnReplaceHero"
+        <button type="button" id="btnReplaceHero"
           class="whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 border border-sky-400/30 cursor-pointer transition"
-          title="이미지(PNG/JPG) 또는 동영상(MP4/WebM)을 선택하거나 화면에 드래그하세요"
-        >
+          title="이미지(PNG/JPG) 또는 동영상(MP4/WebM)을 선택하거나 화면에 드래그하세요">
           🎬 이미지/영상 넣기
         </button>
       </div>
     </main>
   </div>
 </body>
+
 </html>
