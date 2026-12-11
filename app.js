@@ -69,21 +69,28 @@
   const btnReplaceHero = document.getElementById('btnReplaceHero');
   const btnToggleVideoMute = document.getElementById('btnToggleVideoMute');
   const studioStage = document.getElementById('studioStage');
+  const soundConfirmModal = document.getElementById('soundConfirmModal');
+  const btnConfirmSound = document.getElementById('btnConfirmSound');
+  const btnConfirmMute = document.getElementById('btnConfirmMute');
 
   let isPlaying = true;
   let currentVideoObjectUrl = null;
   let hasCompletedFirstPlay = false;
   let userToggledMute = false;
-  let waitingForFirstInteractionUnmute = false;
+  let hasConfirmedAudioGate = false;
 
   function updateVideoMuteButton() {
     if (!btnToggleVideoMute || !heroStudioVideo) return;
     btnToggleVideoMute.textContent = heroStudioVideo.muted ? '🔇 음소거' : '🔊 소리 켜짐';
   }
 
-  // 첫 1회 재생 시 소리 켜기 시도 (브라우저 정책 차단 시 무음 시작 후 첫 상호작용에서 1회 소리 활성화)
+  function dismissSoundConfirmModal() {
+    soundConfirmModal?.classList.add('hidden');
+  }
+
+  // 컨펌 알럿 선택 이후 영상 재생 (소리 켜기 선택 시 첫 1회 유성 → 2회차부터 자동 음소거)
   function playHeroVideoWithFirstSoundRule() {
-    if (!heroStudioVideo || !isPlaying) return;
+    if (!heroStudioVideo || !isPlaying || !hasConfirmedAudioGate) return;
     if (!hasCompletedFirstPlay && !userToggledMute) {
       heroStudioVideo.muted = false;
       updateVideoMuteButton();
@@ -91,31 +98,48 @@
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
           heroStudioVideo.muted = true;
-          waitingForFirstInteractionUnmute = true;
           updateVideoMuteButton();
           heroStudioVideo.play().catch(() => {});
         });
       }
     } else {
+      updateVideoMuteButton();
       heroStudioVideo.play().catch(() => {});
     }
   }
 
-  function handleFirstUserInteractionForAudio(e) {
-    if (e.target && e.target.closest && e.target.closest('#btnToggleVideoMute')) return;
-    if (!waitingForFirstInteractionUnmute || hasCompletedFirstPlay || userToggledMute) return;
+  function handleAudioGateChoice(enableSound) {
+    if (hasConfirmedAudioGate) return;
+    hasConfirmedAudioGate = true;
+    dismissSoundConfirmModal();
+
     if (!heroStudioVideo || heroStudioVideo.classList.contains('hidden')) return;
-    waitingForFirstInteractionUnmute = false;
-    heroStudioVideo.muted = false;
-    updateVideoMuteButton();
-    if (isPlaying) {
-      heroStudioVideo.play().catch(() => {});
+
+    isPlaying = true;
+    iconPause?.classList.remove('hidden');
+    iconPlay?.classList.add('hidden');
+    eqBars?.classList.remove('eq-paused');
+
+    if (enableSound) {
+      hasCompletedFirstPlay = false;
+      userToggledMute = false;
+      heroStudioVideo.muted = false;
+    } else {
+      userToggledMute = true;
+      heroStudioVideo.muted = true;
     }
-    window.removeEventListener('pointerdown', handleFirstUserInteractionForAudio);
-    window.removeEventListener('keydown', handleFirstUserInteractionForAudio);
+
+    try {
+      heroStudioVideo.currentTime = 0;
+    } catch (e) {}
+
+    btnToggleVideoMute?.classList.remove('hidden');
+    updateVideoMuteButton();
+    playHeroVideoWithFirstSoundRule();
   }
-  window.addEventListener('pointerdown', handleFirstUserInteractionForAudio);
-  window.addEventListener('keydown', handleFirstUserInteractionForAudio);
+
+  btnConfirmSound?.addEventListener('click', () => handleAudioGateChoice(true));
+  btnConfirmMute?.addEventListener('click', () => handleAudioGateChoice(false));
 
   function openHeroVideoDb() {
     return new Promise((resolve, reject) => {
@@ -194,7 +218,6 @@
 
     hasCompletedFirstPlay = false;
     userToggledMute = false;
-    waitingForFirstInteractionUnmute = false;
     if (heroStudioImg) {
       heroStudioImg.style.display = 'none';
       heroStudioImg.classList.add('hidden');
@@ -202,7 +225,9 @@
     heroStudioVideo.src = nextSrc;
     heroStudioVideo.classList.remove('hidden');
     btnToggleVideoMute?.classList.remove('hidden');
-    playHeroVideoWithFirstSoundRule();
+    if (hasConfirmedAudioGate) {
+      playHeroVideoWithFirstSoundRule();
+    }
   }
 
   if (heroStudioVideo) {
@@ -219,20 +244,24 @@
       }
       heroStudioVideo.classList.remove('hidden');
       btnToggleVideoMute?.classList.remove('hidden');
-      playHeroVideoWithFirstSoundRule();
+      updateVideoMuteButton();
+      if (hasConfirmedAudioGate) {
+        playHeroVideoWithFirstSoundRule();
+      } else {
+        heroStudioVideo.pause();
+      }
     });
 
     heroStudioVideo.addEventListener('ended', () => {
       if (!hasCompletedFirstPlay) {
         hasCompletedFirstPlay = true;
-        waitingForFirstInteractionUnmute = false;
         if (!userToggledMute) {
           heroStudioVideo.muted = true;
           updateVideoMuteButton();
         }
       }
       heroStudioVideo.currentTime = 0;
-      if (isPlaying) {
+      if (isPlaying && hasConfirmedAudioGate) {
         heroStudioVideo.play().catch(() => {});
       }
     });
@@ -245,6 +274,8 @@
         showRealHeroVideo(cachedVideo);
         return;
       }
+      dismissSoundConfirmModal();
+      hasConfirmedAudioGate = true;
       try {
         const cachedImg = localStorage.getItem(HERO_CACHE_KEY);
         if (cachedImg) {
@@ -324,7 +355,6 @@
   btnToggleVideoMute?.addEventListener('click', () => {
     if (!heroStudioVideo) return;
     userToggledMute = true;
-    waitingForFirstInteractionUnmute = false;
     heroStudioVideo.muted = !heroStudioVideo.muted;
     updateVideoMuteButton();
     showToast(heroStudioVideo.muted ? '🔇 배경 영상 소리를 껐습니다.' : '🔊 배경 영상 소리를 켰습니다.');

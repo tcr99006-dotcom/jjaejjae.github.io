@@ -118,7 +118,7 @@
         </div>
 
         <div class="mt-3 flex items-end justify-between gap-3">
-          <div id="eqBars" class="flex items-end gap-1 h-4">
+          <div id="eqBars" class="flex items-end gap-1 h-4 eq-paused">
             <span class="eq-bar w-1 h-full rounded-full bg-sky-400"></span>
             <span class="eq-bar w-1 h-full rounded-full bg-sky-300"></span>
             <span class="eq-bar w-1 h-full rounded-full bg-pink-400"></span>
@@ -153,8 +153,8 @@
         <img id="heroStudioImg" src="" alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼" style="display:none;"
           class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original" />
 
-        <!-- 2) 메인 스튜디오 배경 동영상 (초기 1회 소리 재생 후 2회차부터 자동 음소거 반복) -->
-        <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" autoplay playsinline
+        <!-- 2) 메인 스튜디오 배경 동영상 (초기 진입 알럿 선택 후 재생 시작) -->
+        <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" playsinline
           class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"></video>
 
         <!-- 좌측 메뉴와 자연스럽게 이어지는 소프트 페이드 + 상하단 비네팅 -->
@@ -318,6 +318,54 @@
             aria-label="다음 산출물">
             ›
           </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 첫 진입 사운드 컨펌 알럿 모달 (확인 / 음소거 선택 후 인트로 영상 재생) -->
+      <!-- ================================================================= -->
+      <div
+        id="soundConfirmModal"
+        class="fixed inset-0 z-[70] bg-black/75 backdrop-blur-md p-4 flex items-center justify-center"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="soundConfirmTitle"
+        aria-describedby="soundConfirmDesc"
+      >
+        <div class="w-full max-w-md rounded-3xl bg-[#101322] border border-white/15 shadow-2xl overflow-hidden">
+          <div class="px-6 pt-6 pb-5 bg-gradient-to-br from-sky-500/15 via-pink-500/10 to-transparent">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-[11px] font-mono font-bold text-sky-300 tracking-wider mb-4">
+              <span class="w-2 h-2 rounded-full bg-sky-400 onair-dot"></span>
+              ON AIR · SOUND NOTICE
+            </div>
+            <h2 id="soundConfirmTitle" class="text-xl font-black text-white leading-snug">
+              배경 영상 소리가 재생됩니다
+            </h2>
+            <p id="soundConfirmDesc" class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+              메인 스튜디오 인트로 영상에는 사운드가 포함되어 있습니다.<br />
+              원하시는 재생 방식을 선택해 주세요.
+            </p>
+            <p class="text-xs text-slate-400 mt-2">
+              ※ 소리를 켜고 입장해도 첫 1회 재생 후에는 자동으로 음소거 반복됩니다.
+            </p>
+          </div>
+
+          <div class="px-6 py-4 bg-black/35 border-t border-white/10 grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="btnConfirmMute"
+              class="px-4 py-3 rounded-2xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 text-sm font-bold text-slate-200 transition cursor-pointer"
+            >
+              🔇 음소거
+            </button>
+            <button
+              type="button"
+              id="btnConfirmSound"
+              class="px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 text-sm font-extrabold hover:opacity-90 transition cursor-pointer shadow-lg"
+            >
+              🔊 확인
+            </button>
+          </div>
         </div>
       </div>
 
