@@ -599,7 +599,7 @@
             </p>
           </div>
           <span class="px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-xs font-mono font-bold text-pink-300">
-            SEASON 01 · 0${EPISODES.length} EPISODES
+            SEASON 01 · ${String(EPISODES.length).padStart(2, '0')} EPISODES
           </span>
         </div>
 
@@ -903,6 +903,32 @@
               ${ep.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] text-sky-300">#${t}</span>`).join('')}
             </div>
           </div>
+
+          ${ep.overview ? `
+            <div class="pt-4 border-t border-white/10">
+              <h4 class="text-sm font-extrabold text-white mb-2.5">📋 프로젝트 개요</h4>
+              <dl class="space-y-2 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-xs">
+                ${ep.overview.team ? `
+                  <div>
+                    <dt class="font-mono text-sky-400 mb-0.5">팀 구성</dt>
+                    <dd class="text-slate-200 leading-relaxed">${ep.overview.team}</dd>
+                  </div>
+                ` : ''}
+                ${ep.overview.contribution ? `
+                  <div>
+                    <dt class="font-mono text-sky-400 mb-0.5">기여도</dt>
+                    <dd class="text-slate-200 leading-relaxed">${ep.overview.contribution}</dd>
+                  </div>
+                ` : ''}
+                ${ep.overview.tools ? `
+                  <div>
+                    <dt class="font-mono text-sky-400 mb-0.5">사용 툴</dt>
+                    <dd class="text-slate-200 leading-relaxed">${ep.overview.tools}</dd>
+                  </div>
+                ` : ''}
+              </dl>
+            </div>
+          ` : ''}
 
           <div class="pt-4 border-t border-white/10">
             <h4 class="text-sm font-extrabold text-white mb-2">📌 핵심 정책 · 구조 설계</h4>
