@@ -1,9 +1,9 @@
 /**
  * SHIN JAEHO · Podcast Portfolio Studio Controller
  * 1. 공통 유틸리티 (토스트, 클립보드 복사)
- * 2. 히어로 미디어 제어 (초기 1회 유성 → 2회차 자동 음소거, IndexedDB/localStorage 캐시, 무드 필터)
+ * 2. 방송 오프닝 인트로 & PIP 다시 보기 제어
  * 3. 서브 뷰 렌더링 (HOST PROFILE / EPISODES / GUESTBOOK)
- * 4. 2-Depth 프로젝트 상세 모달 (좌측 산출물 갤러리 + 우측 Show Notes)
+ * 4. 2-Depth 프로젝트 상세 모달 (좌측 대형 산출물 뷰어 + 우측 접이식 Show Notes)
  * 5. 멀티캠 스위처 & PIP 전환 컨트롤러
  */
 
@@ -56,362 +56,138 @@
   }
 
   // =========================================================================
-  // 2. 히어로 미디어(이미지/동영상) 로드 / 캐시 / 드래그&드롭 / 무드 필터
+  // 2. 방송 오프닝 인트로 & PIP 다시 보기 제어
   // =========================================================================
-  const HERO_CACHE_KEY = 'shin_jaeho_simpson_hero_v1';
-  const HERO_VIDEO_DB_NAME = 'shin_jaeho_studio_media_v1';
-  const HERO_VIDEO_STORE = 'hero_media';
-  const HERO_VIDEO_KEY = 'hero_video_blob';
-
-  const heroStudioImg = document.getElementById('heroStudioImg');
   const heroStudioVideo = document.getElementById('heroStudioVideo');
-  const heroFileInput = document.getElementById('heroFileInput');
-  const btnReplaceHero = document.getElementById('btnReplaceHero');
-  const btnToggleVideoMute = document.getElementById('btnToggleVideoMute');
   const studioStage = document.getElementById('studioStage');
+  const introControlBar = document.getElementById('introControlBar');
+  const btnToggleVideoMute = document.getElementById('btnToggleVideoMute');
+  const btnSkipIntro = document.getElementById('btnSkipIntro');
+  const btnCloseReplay = document.getElementById('btnCloseReplay');
   const soundConfirmModal = document.getElementById('soundConfirmModal');
   const btnConfirmSound = document.getElementById('btnConfirmSound');
   const btnConfirmMute = document.getElementById('btnConfirmMute');
 
-  let isPlaying = true;
-  let currentVideoObjectUrl = null;
-  let hasCompletedFirstPlay = false;
-  let userToggledMute = false;
-  let hasConfirmedAudioGate = false;
+  // 좌측 미니 플레이어 요소
+  const btnTogglePlay = document.getElementById('btnTogglePlay');
+  const iconPause = document.getElementById('iconPause');
+  const iconPlay = document.getElementById('iconPlay');
+  const eqBars = document.getElementById('eqBars');
 
-  function updateVideoMuteButton() {
-    if (!btnToggleVideoMute || !heroStudioVideo) return;
-    btnToggleVideoMute.textContent = heroStudioVideo.muted ? '🔇 음소거' : '🔊 소리 켜짐';
-  }
+  let viewMode = 'intro'; // 'intro' | 'replay' | 'menu'
+  let lastActiveMenu = 'about';
+  let isPlaying = false;
+  let waitingForIntroUnmute = false;
+  let hasConfirmedAudioGate = false;
 
   function dismissSoundConfirmModal() {
     soundConfirmModal?.classList.add('hidden');
   }
 
-  // 컨펌 알럿 선택 이후 영상 재생 (소리 켜기 선택 시 첫 1회 유성 → 2회차부터 자동 음소거)
-  function playHeroVideoWithFirstSoundRule() {
-    if (!heroStudioVideo || !isPlaying || !hasConfirmedAudioGate) return;
-    if (!hasCompletedFirstPlay && !userToggledMute) {
-      heroStudioVideo.muted = false;
-      updateVideoMuteButton();
-      const playPromise = heroStudioVideo.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          heroStudioVideo.muted = true;
-          updateVideoMuteButton();
-          heroStudioVideo.play().catch(() => {});
-        });
-      }
+  function syncMiniPlayerUi(playing) {
+    isPlaying = playing;
+    iconPause?.classList.toggle('hidden', !playing);
+    iconPlay?.classList.toggle('hidden', playing);
+    eqBars?.classList.toggle('eq-paused', !playing);
+  }
+
+  function updateVideoMuteButton() {
+    if (!btnToggleVideoMute || !heroStudioVideo) return;
+    if (waitingForIntroUnmute && heroStudioVideo.muted) {
+      btnToggleVideoMute.textContent = '🔇 소리 켜기';
     } else {
-      updateVideoMuteButton();
-      heroStudioVideo.play().catch(() => {});
+      btnToggleVideoMute.textContent = heroStudioVideo.muted ? '🔇 음소거' : '🔊 소리 켜짐';
     }
   }
 
-  function handleAudioGateChoice(enableSound) {
-    if (hasConfirmedAudioGate) return;
-    hasConfirmedAudioGate = true;
-    dismissSoundConfirmModal();
-
-    if (!heroStudioVideo || heroStudioVideo.classList.contains('hidden')) return;
-
-    isPlaying = true;
-    iconPause?.classList.remove('hidden');
-    iconPlay?.classList.add('hidden');
-    eqBars?.classList.remove('eq-paused');
-
-    if (enableSound) {
-      hasCompletedFirstPlay = false;
-      userToggledMute = false;
-      heroStudioVideo.muted = false;
-    } else {
-      userToggledMute = true;
-      heroStudioVideo.muted = true;
-    }
-
-    try {
-      heroStudioVideo.currentTime = 0;
-    } catch (e) {}
-
-    btnToggleVideoMute?.classList.remove('hidden');
-    updateVideoMuteButton();
-    playHeroVideoWithFirstSoundRule();
+  function updateIntroControlBar() {
+    const isOpeningOverlay = hasConfirmedAudioGate && (viewMode === 'intro' || viewMode === 'replay');
+    introControlBar?.classList.toggle('hidden', !isOpeningOverlay);
+    btnSkipIntro?.classList.toggle('hidden', viewMode !== 'intro');
+    btnCloseReplay?.classList.toggle('hidden', viewMode !== 'replay');
   }
 
-  btnConfirmSound?.addEventListener('click', () => handleAudioGateChoice(true));
-  btnConfirmMute?.addEventListener('click', () => handleAudioGateChoice(false));
-
-  function openHeroVideoDb() {
-    return new Promise((resolve, reject) => {
-      if (typeof indexedDB === 'undefined') {
-        reject(new Error('IndexedDB unavailable'));
-        return;
-      }
-      const req = indexedDB.open(HERO_VIDEO_DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(HERO_VIDEO_STORE)) {
-          db.createObjectStore(HERO_VIDEO_STORE);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function saveHeroVideoToDb(blob) {
-    try {
-      const db = await openHeroVideoDb();
-      const tx = db.transaction(HERO_VIDEO_STORE, 'readwrite');
-      tx.objectStore(HERO_VIDEO_STORE).put(blob, HERO_VIDEO_KEY);
-    } catch (e) {}
-  }
-
-  async function loadHeroVideoFromDb() {
-    try {
-      const db = await openHeroVideoDb();
-      return await new Promise((resolve) => {
-        const tx = db.transaction(HERO_VIDEO_STORE, 'readonly');
-        const req = tx.objectStore(HERO_VIDEO_STORE).get(HERO_VIDEO_KEY);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (e) {
-      return null;
-    }
-  }
-
-  async function clearHeroVideoFromDb() {
-    try {
-      const db = await openHeroVideoDb();
-      const tx = db.transaction(HERO_VIDEO_STORE, 'readwrite');
-      tx.objectStore(HERO_VIDEO_STORE).delete(HERO_VIDEO_KEY);
-    } catch (e) {}
-  }
-
-  function showRealHeroImg(src) {
-    if (!heroStudioImg) return;
+  function enterPipMutedLoop({ keepPlaying = true } = {}) {
+    waitingForIntroUnmute = false;
     if (heroStudioVideo) {
-      heroStudioVideo.pause();
-      heroStudioVideo.classList.add('hidden');
+      heroStudioVideo.muted = true;
+      heroStudioVideo.loop = keepPlaying;
+      if (keepPlaying) {
+        if (heroStudioVideo.ended) {
+          try {
+            heroStudioVideo.currentTime = 0;
+          } catch (e) {}
+        }
+        const pipPlay = heroStudioVideo.play();
+        if (pipPlay && typeof pipPlay.then === 'function') {
+          pipPlay.then(() => syncMiniPlayerUi(true)).catch(() => syncMiniPlayerUi(false));
+        } else {
+          syncMiniPlayerUi(true);
+        }
+      } else {
+        heroStudioVideo.pause();
+        syncMiniPlayerUi(false);
+      }
+    } else {
+      syncMiniPlayerUi(false);
     }
-    btnToggleVideoMute?.classList.add('hidden');
-    heroStudioImg.src = src;
-    heroStudioImg.style.display = '';
-    heroStudioImg.classList.remove('hidden');
-  }
-
-  function showRealHeroVideo(source) {
-    if (!heroStudioVideo) return;
-    if (currentVideoObjectUrl) {
-      URL.revokeObjectURL(currentVideoObjectUrl);
-      currentVideoObjectUrl = null;
-    }
-    let nextSrc = '';
-    if (source instanceof Blob) {
-      currentVideoObjectUrl = URL.createObjectURL(source);
-      nextSrc = currentVideoObjectUrl;
-    } else if (typeof source === 'string') {
-      nextSrc = source;
-    }
-    if (!nextSrc) return;
-
-    hasCompletedFirstPlay = false;
-    userToggledMute = false;
-    if (heroStudioImg) {
-      heroStudioImg.style.display = 'none';
-      heroStudioImg.classList.add('hidden');
-    }
-    heroStudioVideo.src = nextSrc;
-    heroStudioVideo.classList.remove('hidden');
-    btnToggleVideoMute?.classList.remove('hidden');
-    if (hasConfirmedAudioGate) {
-      playHeroVideoWithFirstSoundRule();
-    }
+    updateVideoMuteButton();
   }
 
   if (heroStudioVideo) {
+    heroStudioVideo.loop = false;
+
     heroStudioVideo.addEventListener('loadedmetadata', () => {
       if (heroStudioVideo.videoWidth && heroStudioVideo.videoHeight && studioStage) {
         studioStage.style.setProperty('--hero-aspect', `${heroStudioVideo.videoWidth} / ${heroStudioVideo.videoHeight}`);
       }
     });
 
-    heroStudioVideo.addEventListener('loadeddata', () => {
-      if (heroStudioImg) {
-        heroStudioImg.style.display = 'none';
-        heroStudioImg.classList.add('hidden');
-      }
-      heroStudioVideo.classList.remove('hidden');
-      btnToggleVideoMute?.classList.remove('hidden');
-      updateVideoMuteButton();
-      if (hasConfirmedAudioGate) {
-        playHeroVideoWithFirstSoundRule();
-      } else {
-        heroStudioVideo.pause();
-      }
-    });
-
     heroStudioVideo.addEventListener('ended', () => {
-      if (!hasCompletedFirstPlay) {
-        hasCompletedFirstPlay = true;
-        if (!userToggledMute) {
-          heroStudioVideo.muted = true;
-          updateVideoMuteButton();
-        }
-      }
-      heroStudioVideo.currentTime = 0;
-      if (isPlaying && hasConfirmedAudioGate) {
-        heroStudioVideo.play().catch(() => {});
+      if (viewMode === 'intro') {
+        finishOpeningToMenu('about');
+      } else if (viewMode === 'replay') {
+        finishOpeningToMenu(lastActiveMenu);
       }
     });
 
-    heroStudioVideo.addEventListener('error', async () => {
-      heroStudioVideo.classList.add('hidden');
-      btnToggleVideoMute?.classList.add('hidden');
-      const cachedVideo = await loadHeroVideoFromDb();
-      if (cachedVideo) {
-        showRealHeroVideo(cachedVideo);
-        return;
-      }
-      dismissSoundConfirmModal();
-      hasConfirmedAudioGate = true;
-      try {
-        const cachedImg = localStorage.getItem(HERO_CACHE_KEY);
-        if (cachedImg) {
-          showRealHeroImg(cachedImg);
-        }
-      } catch (e) {}
-    });
-  }
-
-  if (heroStudioImg) {
-    heroStudioImg.addEventListener('load', () => {
-      if (heroStudioImg.naturalWidth && heroStudioImg.naturalHeight && studioStage) {
-        studioStage.style.setProperty('--hero-aspect', `${heroStudioImg.naturalWidth} / ${heroStudioImg.naturalHeight}`);
+    heroStudioVideo.addEventListener('error', () => {
+      if (viewMode === 'intro') {
+        finishOpeningToMenu('about', { keepPlaying: false });
+      } else if (viewMode === 'replay') {
+        finishOpeningToMenu(lastActiveMenu, { keepPlaying: false });
       }
     });
   }
-
-  function compressAndCacheImage(file, onDone) {
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const rawUrl = ev.target?.result;
-      if (typeof rawUrl !== 'string') return;
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const maxDim = 1600;
-          let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            const ratio = Math.min(maxDim / width, maxDim / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.drawImage(img, 0, 0, width, height);
-            onDone(canvas.toDataURL('image/jpeg', 0.86));
-            return;
-          }
-        } catch (e) {}
-        onDone(rawUrl);
-      };
-      img.onerror = () => onDone(rawUrl);
-      img.src = rawUrl;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  async function handleHeroMediaFile(file) {
-    if (!file) return;
-    if (file.type.startsWith('video/')) {
-      showRealHeroVideo(file);
-      try { localStorage.removeItem(HERO_CACHE_KEY); } catch (e) {}
-      await saveHeroVideoToDb(file);
-      showToast('🎬 배경 동영상이 적용되었습니다. (자동 반복 재생)');
-    } else if (file.type.startsWith('image/')) {
-      await clearHeroVideoFromDb();
-      compressAndCacheImage(file, (dataUrl) => {
-        showRealHeroImg(dataUrl);
-        try { localStorage.setItem(HERO_CACHE_KEY, dataUrl); } catch (e) {}
-        showToast('🖼️ 배경 이미지가 스튜디오 메인에 적용되었습니다.');
-      });
-    } else {
-      showToast('⚠️ 이미지(PNG/JPG) 또는 동영상(MP4/WebM) 파일만 지원합니다.');
-    }
-  }
-
-  btnReplaceHero?.addEventListener('click', () => heroFileInput?.click());
-  heroFileInput?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (file) handleHeroMediaFile(file);
-    e.target.value = '';
-  });
 
   btnToggleVideoMute?.addEventListener('click', () => {
     if (!heroStudioVideo) return;
-    userToggledMute = true;
+    waitingForIntroUnmute = false;
     heroStudioVideo.muted = !heroStudioVideo.muted;
     updateVideoMuteButton();
-    showToast(heroStudioVideo.muted ? '🔇 배경 영상 소리를 껐습니다.' : '🔊 배경 영상 소리를 켰습니다.');
+    if (!heroStudioVideo.muted && heroStudioVideo.paused && (viewMode === 'intro' || viewMode === 'replay')) {
+      heroStudioVideo.play().then(() => syncMiniPlayerUi(true)).catch(() => {});
+    }
+    showToast(heroStudioVideo.muted ? '🔇 오프닝 영상 소리를 껐습니다.' : '🔊 오프닝 영상 소리를 켰습니다.');
   });
 
-  if (studioStage) {
-    studioStage.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      studioStage.classList.add('drop-active');
-    });
-    studioStage.addEventListener('dragleave', (e) => {
-      if (e.target === studioStage) {
-        studioStage.classList.remove('drop-active');
-      }
-    });
-    studioStage.addEventListener('drop', (e) => {
-      e.preventDefault();
-      studioStage.classList.remove('drop-active');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleHeroMediaFile(file);
-    });
-  }
-
-  // 무드 프리셋 필터 전환
-  const moodButtons = document.querySelectorAll('.mood-btn');
-  moodButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mood = btn.dataset.mood || 'original';
-      moodButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('bg-white/15', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('font-semibold', active);
-        b.classList.toggle('text-slate-300', !active);
-        b.classList.toggle('font-medium', !active);
-      });
-      [heroStudioImg, heroStudioVideo].forEach((el) => {
-        if (!el) return;
-        el.classList.remove('mood-original', 'mood-midnight', 'mood-vivid');
-        el.classList.add(`mood-${mood}`);
-      });
-    });
+  btnSkipIntro?.addEventListener('click', () => {
+    finishOpeningToMenu('about');
   });
 
-  // 좌측 미니 플레이어 재생/일시정지 토글
-  const btnTogglePlay = document.getElementById('btnTogglePlay');
-  const iconPause = document.getElementById('iconPause');
-  const iconPlay = document.getElementById('iconPlay');
-  const eqBars = document.getElementById('eqBars');
+  btnCloseReplay?.addEventListener('click', () => {
+    finishOpeningToMenu(lastActiveMenu);
+  });
 
   btnTogglePlay?.addEventListener('click', () => {
-    isPlaying = !isPlaying;
-    iconPause?.classList.toggle('hidden', !isPlaying);
-    iconPlay?.classList.toggle('hidden', isPlaying);
-    eqBars?.classList.toggle('eq-paused', !isPlaying);
-    if (heroStudioVideo && !heroStudioVideo.classList.contains('hidden')) {
-      if (isPlaying) {
+    const nextPlaying = !isPlaying;
+    syncMiniPlayerUi(nextPlaying);
+    if (heroStudioVideo) {
+      if (nextPlaying) {
+        if (viewMode === 'menu') {
+          heroStudioVideo.muted = true;
+          heroStudioVideo.loop = true;
+        }
         heroStudioVideo.play().catch(() => {});
       } else {
         heroStudioVideo.pause();
@@ -431,7 +207,6 @@
   const camCutFlash = document.getElementById('camCutFlash');
   const camLabel = document.getElementById('camLabel');
   const camStatusDot = document.getElementById('camStatusDot');
-  const btnBackToStudio = document.getElementById('btnBackToStudio');
 
   function renderAboutView() {
     const mobileRoadmap = [...ROADMAP_ROW_1, ...[...ROADMAP_ROW_2].reverse()];
@@ -1104,73 +879,178 @@
 
   window.addEventListener('keydown', (e) => {
     const isModalOpen = Boolean(episodeModal && !episodeModal.classList.contains('hidden'));
-    if (!isModalOpen) return;
+    if (isModalOpen) {
+      if (e.key === 'Escape') {
+        if (isLightboxOpen()) {
+          closeDeliverableLightbox();
+        } else {
+          closeEpisodeModal();
+        }
+        return;
+      }
 
-    if (e.key === 'Escape') {
-      if (isLightboxOpen()) {
-        closeDeliverableLightbox();
-      } else {
-        closeEpisodeModal();
+      if (e.key === 'ArrowLeft') {
+        stepDeliverableSlide(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepDeliverableSlide(1);
+      } else if (isLightboxOpen() && (e.key === '+' || e.key === '=')) {
+        const next = ZOOM_STEPS.find((z) => z > lightboxZoom) || 3;
+        setLightboxZoom(next);
+      } else if (isLightboxOpen() && e.key === '-') {
+        const prev = [...ZOOM_STEPS].reverse().find((z) => z < lightboxZoom) || 1;
+        setLightboxZoom(prev);
       }
       return;
     }
 
-    if (e.key === 'ArrowLeft') {
-      stepDeliverableSlide(-1);
-    } else if (e.key === 'ArrowRight') {
-      stepDeliverableSlide(1);
-    } else if (isLightboxOpen() && (e.key === '+' || e.key === '=')) {
-      const next = ZOOM_STEPS.find((z) => z > lightboxZoom) || 3;
-      setLightboxZoom(next);
-    } else if (isLightboxOpen() && e.key === '-') {
-      const prev = [...ZOOM_STEPS].reverse().find((z) => z < lightboxZoom) || 1;
-      setLightboxZoom(prev);
+    if (e.key === 'Escape' && viewMode === 'replay') {
+      finishOpeningToMenu(lastActiveMenu);
     }
   });
 
   // =========================================================================
-  // 5. 멀티캠 스위처 메뉴 전환 (STUDIO HOME ↔ HOST / EPISODES / GUESTBOOK)
+  // 5. 멀티캠 스위처 & 오프닝/PIP 전환 컨트롤러
   // =========================================================================
   const navButtons = document.querySelectorAll('.nav-item');
 
-  function switchMenu(menuKey) {
-    if (camCutFlash) {
-      camCutFlash.classList.remove('cam-cut-active');
-      void camCutFlash.offsetWidth;
-      camCutFlash.classList.add('cam-cut-active');
-    }
+  function triggerCamCutFlash() {
+    if (!camCutFlash) return;
+    camCutFlash.classList.remove('cam-cut-active');
+    void camCutFlash.offsetWidth;
+    camCutFlash.classList.add('cam-cut-active');
+  }
 
-    navButtons.forEach((btn) => {
-      const isActive = btn.dataset.menu === menuKey;
-      btn.classList.toggle('active', isActive);
-      btn.classList.toggle('text-slate-300', !isActive);
-    });
-
-    const meta = CAM_META[menuKey] || CAM_META.home;
+  function updateCamMeta(metaKey) {
+    const meta = CAM_META[metaKey] || CAM_META.home || {
+      label: 'CAM 01 · STUDIO LIVE',
+      dotClass: 'bg-emerald-400'
+    };
     if (camLabel) camLabel.textContent = meta.label;
     if (camStatusDot) {
       camStatusDot.className = `inline-block w-2 h-2 rounded-full ${meta.dotClass}`;
     }
+  }
 
-    const isHome = menuKey === 'home';
-    studioStage?.classList.toggle('studio-home-mobile', isHome);
-    heroStageLayer?.classList.toggle('is-pip', !isHome);
-    pipOverlayUi?.classList.toggle('hidden', isHome);
-    heroVignette?.classList.toggle('opacity-0', !isHome);
-    btnBackToStudio?.classList.toggle('hidden', isHome);
-    subStageBackdrop?.classList.toggle('opacity-100', !isHome);
-    subStageBackdrop?.classList.toggle('opacity-0', isHome);
-    subStageView?.classList.toggle('hidden', isHome);
+  function startOpeningVideo(mode = 'intro', { muted = false } = {}) {
+    viewMode = mode;
+    if (mode === 'replay') {
+      triggerCamCutFlash();
+    }
 
-    if (!isHome && subStageContent) {
-      if (menuKey === 'about') {
+    studioStage?.classList.add('studio-home-mobile');
+    heroStageLayer?.classList.remove('is-pip');
+    if (heroStageLayer) heroStageLayer.title = '';
+    pipOverlayUi?.classList.add('hidden');
+    heroVignette?.classList.remove('opacity-0');
+    subStageBackdrop?.classList.remove('opacity-100');
+    subStageBackdrop?.classList.add('opacity-0');
+    subStageView?.classList.add('hidden');
+
+    if (mode === 'intro') {
+      navButtons.forEach((btn) => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-300');
+      });
+    }
+
+    updateCamMeta('home');
+    updateIntroControlBar();
+
+    if (!heroStudioVideo) {
+      finishOpeningToMenu(mode === 'replay' ? lastActiveMenu : 'about');
+      return;
+    }
+
+    heroStudioVideo.loop = false;
+    try {
+      heroStudioVideo.currentTime = 0;
+    } catch (e) {}
+
+    waitingForIntroUnmute = false;
+    heroStudioVideo.muted = muted;
+    updateVideoMuteButton();
+
+    const playPromise = heroStudioVideo.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          syncMiniPlayerUi(true);
+        })
+        .catch(() => {
+          // 브라우저 자동재생 정책으로 유성 재생이 차단되면 무음으로 먼저 재생 후 클릭 시 소리 활성화
+          heroStudioVideo.muted = true;
+          waitingForIntroUnmute = true;
+          if (heroStageLayer) heroStageLayer.title = '클릭하여 오프닝 소리 켜기';
+          updateVideoMuteButton();
+          const mutedPlay = heroStudioVideo.play();
+          if (mutedPlay && typeof mutedPlay.then === 'function') {
+            mutedPlay
+              .then(() => syncMiniPlayerUi(true))
+              .catch(() => syncMiniPlayerUi(false));
+          }
+        });
+    } else {
+      syncMiniPlayerUi(true);
+    }
+  }
+
+  function handleAudioGateChoice(enableSound) {
+    if (hasConfirmedAudioGate) return;
+    hasConfirmedAudioGate = true;
+    dismissSoundConfirmModal();
+    startOpeningVideo('intro', { muted: !enableSound });
+  }
+
+  btnConfirmSound?.addEventListener('click', () => handleAudioGateChoice(true));
+  btnConfirmMute?.addEventListener('click', () => handleAudioGateChoice(false));
+
+  function finishOpeningToMenu(targetMenu = 'about', { keepPlaying = true } = {}) {
+    hasConfirmedAudioGate = true;
+    dismissSoundConfirmModal();
+    switchMenu(targetMenu || lastActiveMenu || 'about', { keepPlaying });
+  }
+
+  function switchMenu(menuKey, { keepPlaying = true } = {}) {
+    const validKey = ['about', 'episodes', 'contact'].includes(menuKey) ? menuKey : 'about';
+    hasConfirmedAudioGate = true;
+    dismissSoundConfirmModal();
+
+    if (viewMode === 'intro' || viewMode === 'replay') {
+      enterPipMutedLoop({ keepPlaying });
+    }
+
+    viewMode = 'menu';
+    lastActiveMenu = validKey;
+
+    triggerCamCutFlash();
+
+    navButtons.forEach((btn) => {
+      const isActive = btn.dataset.menu === validKey;
+      btn.classList.toggle('active', isActive);
+      btn.classList.toggle('text-slate-300', !isActive);
+    });
+
+    updateCamMeta(validKey);
+    updateIntroControlBar();
+
+    studioStage?.classList.remove('studio-home-mobile');
+    heroStageLayer?.classList.add('is-pip');
+    if (heroStageLayer) heroStageLayer.title = '클릭하여 오프닝 다시 보기';
+    pipOverlayUi?.classList.remove('hidden');
+    heroVignette?.classList.add('opacity-0');
+    subStageBackdrop?.classList.add('opacity-100');
+    subStageBackdrop?.classList.remove('opacity-0');
+    subStageView?.classList.remove('hidden');
+
+    if (subStageContent) {
+      if (validKey === 'about') {
         subStageContent.innerHTML = renderAboutView();
-      } else if (menuKey === 'episodes') {
+      } else if (validKey === 'episodes') {
         subStageContent.innerHTML = renderEpisodesView();
         subStageContent.querySelectorAll('.episode-card').forEach((card) => {
           card.addEventListener('click', () => openEpisodeModal(Number(card.dataset.epIndex || 0)));
         });
-      } else if (menuKey === 'contact') {
+      } else if (validKey === 'contact') {
         subStageContent.innerHTML = renderContactView();
         subStageContent.querySelectorAll('.copy-btn').forEach((btn) => {
           btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy, btn.dataset.label));
@@ -1192,13 +1072,33 @@
   }
 
   navButtons.forEach((btn) => {
-    btn.addEventListener('click', () => switchMenu(btn.dataset.menu || 'home'));
+    btn.addEventListener('click', () => switchMenu(btn.dataset.menu || 'about'));
   });
 
-  btnBackToStudio?.addEventListener('click', () => switchMenu('home'));
   heroStageLayer?.addEventListener('click', () => {
     if (heroStageLayer.classList.contains('is-pip')) {
-      switchMenu('home');
+      startOpeningVideo('replay');
+      return;
+    }
+    if ((viewMode === 'intro' || viewMode === 'replay') && waitingForIntroUnmute && heroStudioVideo?.muted) {
+      waitingForIntroUnmute = false;
+      heroStudioVideo.muted = false;
+      heroStageLayer.title = '';
+      updateVideoMuteButton();
+      heroStudioVideo.play().then(() => syncMiniPlayerUi(true)).catch(() => {});
+      showToast('🔊 오프닝 영상 소리를 켰습니다.');
     }
   });
+
+  // 최초 접속 시: 사운드 컨펌 알럿이 있으면 선택 후 재생, 없으면 즉시 오프닝 재생
+  if (soundConfirmModal) {
+    viewMode = 'intro';
+    updateCamMeta('home');
+    updateIntroControlBar();
+    syncMiniPlayerUi(false);
+    heroStudioVideo?.pause();
+  } else {
+    hasConfirmedAudioGate = true;
+    startOpeningVideo('intro');
+  }
 })();

@@ -26,22 +26,23 @@ body {
     );
 }
 
-/* 히어로 좌측 메뉴 자연스러운 페이드 + 상하단 비네팅 */
+/* 히어로 좌측 메뉴 자연스러운 페이드 + 상하단 은은한 비네팅 */
 .studio-vignette {
   background:
     linear-gradient(
       90deg,
-      rgba(8, 10, 18, 0.72) 0%,
-      rgba(8, 10, 18, 0.18) 28%,
-      rgba(8, 10, 18, 0.05) 65%,
-      rgba(8, 10, 18, 0.45) 100%
+      rgba(8, 10, 18, 0.28) 0%,
+      rgba(8, 10, 18, 0.04) 16%,
+      transparent 35%,
+      transparent 85%,
+      rgba(8, 10, 18, 0.14) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 10, 18, 0.55) 0%,
-      transparent 25%,
-      transparent 72%,
-      rgba(8, 10, 18, 0.72) 100%
+      rgba(8, 10, 18, 0.20) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(8, 10, 18, 0.28) 100%
     );
 }
 
@@ -176,7 +177,7 @@ body {
 }
 
 #heroStageLayer.is-pip {
-  inset: auto 20px 64px auto;
+  inset: auto 24px 24px auto;
   width: 268px;
   height: 168px;
   z-index: 35;
@@ -189,6 +190,30 @@ body {
 #heroStageLayer.is-pip:hover {
   transform: translateY(-3px) scale(1.02);
   border-color: rgba(236, 72, 153, 0.75);
+}
+
+/* PIP 호버 시 '▶ 오프닝 다시 보기' 안내 오버레이 */
+#heroStageLayer.is-pip #pipOverlayUi {
+  transition: background-color 0.25s ease;
+}
+
+#heroStageLayer.is-pip:hover #pipOverlayUi {
+  background-color: rgba(8, 10, 18, 0.30);
+}
+
+#heroStageLayer .pip-replay-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  pointer-events: none;
+}
+
+#heroStageLayer.is-pip:hover .pip-replay-hint {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 @media (max-width: 767px) {

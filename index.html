@@ -57,15 +57,6 @@
 
         <!-- 메뉴 네비게이션 (멀티캠 스위처) -->
         <nav class="space-y-1.5" aria-label="포트폴리오 메뉴">
-          <button type="button" data-menu="home"
-            class="nav-item active w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
-            <span class="flex items-center gap-3">
-              <span class="text-[11px] font-mono text-sky-400">00</span>
-              <span class="text-sm font-bold">STUDIO HOME</span>
-            </span>
-            <span class="text-[10px] font-mono text-slate-400">CAM 01</span>
-          </button>
-
           <button type="button" data-menu="about"
             class="nav-item text-slate-300 w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between cursor-pointer">
             <span class="flex items-center gap-3">
@@ -133,10 +124,10 @@
     </aside>
 
     <!-- =================================================================== -->
-    <!-- 우측 메인 스테이지: 멀티캠 전환 + 심슨 PIP + 서브 채널 뷰 -->
+    <!-- 우측 메인 스테이지: 방송 오프닝 인트로 + PIP 모니터 + 서브 채널 뷰 -->
     <!-- =================================================================== -->
     <main id="studioStage"
-      class="studio-home-mobile relative flex-1 lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18] mb-20 lg:mb-0">
+      class="studio-home-mobile relative flex-1 lg:h-screen flex flex-col overflow-hidden bg-[#0b0e18]">
 
       <!-- 방송 컷 전환 플래시 오버레이 -->
       <div id="camCutFlash" class="pointer-events-none absolute inset-0 z-50 bg-sky-200 opacity-0"></div>
@@ -147,13 +138,9 @@
         <div class="absolute inset-0 bg-[#070912]/80"></div>
       </div>
 
-      <!-- 풀블리드 히어로 비주얼 레이어 (서브 메뉴 이동 시 우측 하단 PIP 창으로 축소됨) -->
-      <div id="heroStageLayer" class="overflow-hidden group bg-[#080a12]" title="클릭하면 스튜디오 메인으로 돌아갑니다">
-        <!-- 1) 커스텀 이미지 레이어 (직접 이미지 파일 선택/드래그 시에만 표시) -->
-        <img id="heroStudioImg" src="" alt="SHIN JAEHO 심슨풍 팟캐스트 스튜디오 메인 비주얼" style="display:none;"
-          class="hidden absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original" />
-
-        <!-- 2) 메인 스튜디오 배경 동영상 (초기 진입 알럿 선택 후 재생 시작) -->
+      <!-- 풀블리드 방송 오프닝 레이어 (종료/스킵 시 우측 하단 PIP 미니 모니터로 축소됨) -->
+      <div id="heroStageLayer" class="overflow-hidden group bg-[#080a12]">
+        <!-- 방송 오프닝 인트로 동영상 (최초 진입 시 1회 재생 후 PIP 축소) -->
         <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" playsinline
           class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"></video>
 
@@ -161,28 +148,30 @@
         <div id="heroVignette"
           class="pointer-events-none absolute inset-0 studio-vignette transition-opacity duration-300"></div>
 
-        <!-- PIP 모드 전용 미니 배지 & 복귀 안내 오버레이 -->
+        <!-- PIP 모드 전용 미니 배지 & 호버 다시 보기 오버레이 -->
         <div id="pipOverlayUi"
-          class="hidden absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45 flex flex-col justify-between p-2.5">
+          class="hidden absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20 flex flex-col justify-between p-2.5">
           <div class="flex items-center justify-between">
             <span
               class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-white">
               <span class="w-1.5 h-1.5 rounded-full bg-red-500 onair-dot"></span>
-              CAM 01 · LIVE
-            </span>
-            <span
-              class="text-[10px] font-mono text-sky-300 bg-black/60 px-2 py-0.5 rounded-full border border-sky-400/30 opacity-85 group-hover:opacity-100">
-              전체화면 ↗
+              CAM 01 · INTRO
             </span>
           </div>
-          <div class="text-[11px] font-semibold text-white/95 truncate">
-            스튜디오 메인으로 복귀
+
+          <!-- 호버 시 은은하게 떠오르는 다시 보기 안내 -->
+          <div class="pip-replay-hint">
+            <span
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-sky-400/50 text-xs font-bold text-white shadow-lg backdrop-blur-md">
+              ▶ 오프닝 다시 보기
+            </span>
+          </div>
+
+          <div class="text-[11px] font-medium text-slate-300/90 truncate">
+            클릭하여 오프닝 재생
           </div>
         </div>
       </div>
-
-      <!-- 숨겨진 파일 입력 (이미지 및 동영상 교체 지원) -->
-      <input type="file" id="heroFileInput" accept="image/*,video/*" class="hidden" />
 
       <!-- 상단 멀티캠 스위처 메타 바 -->
       <header class="relative z-20 shrink-0 flex items-center justify-between gap-3 px-6 sm:px-10 pt-5 pb-3">
@@ -192,10 +181,6 @@
             <span id="camStatusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="camLabel">CAM 01 · STUDIO LIVE</span>
           </div>
-          <button type="button" id="btnBackToStudio"
-            class="hidden text-[11px] font-mono text-sky-300 hover:text-white bg-sky-500/15 hover:bg-sky-500/25 px-3 py-1.5 rounded-full border border-sky-400/30 transition cursor-pointer">
-            ← CAM 01 복귀
-          </button>
         </div>
         <div
           class="text-[11px] font-mono text-slate-300/85 hidden sm:block bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
@@ -322,7 +307,7 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- 첫 진입 사운드 컨펌 알럿 모달 (확인 / 음소거 선택 후 인트로 영상 재생) -->
+      <!-- 첫 진입 사운드 컨펌 알럿 모달 (확인 / 음소거 선택 후 오프닝 영상 재생) -->
       <!-- ================================================================= -->
       <div
         id="soundConfirmModal"
@@ -339,14 +324,14 @@
               ON AIR · SOUND NOTICE
             </div>
             <h2 id="soundConfirmTitle" class="text-xl font-black text-white leading-snug">
-              배경 영상 소리가 재생됩니다
+              오프닝 영상 소리가 재생됩니다
             </h2>
             <p id="soundConfirmDesc" class="text-sm text-slate-300 mt-2.5 leading-relaxed">
-              메인 스튜디오 인트로 영상에는 사운드가 포함되어 있습니다.<br />
+              스튜디오 오프닝 인트로 영상에는 사운드가 포함되어 있습니다.<br />
               원하시는 재생 방식을 선택해 주세요.
             </p>
             <p class="text-xs text-slate-400 mt-2">
-              ※ 소리를 켜고 입장해도 첫 1회 재생 후에는 자동으로 음소거 반복됩니다.
+              ※ 오프닝 종료 후에는 우측 하단 PIP에서 무음으로 반복 재생됩니다.
             </p>
           </div>
 
@@ -375,27 +360,24 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- 우측 하단 스튜디오 무드 & 배경 미디어(이미지/영상) 교체 컨트롤 바 -->
+      <!-- 우측 하단 오프닝 컨트롤 바 (오프닝/다시 보기 중에만 표시) -->
       <!-- ================================================================= -->
-      <div
-        class="fixed bottom-4 right-4 left-4 sm:left-auto z-40 flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 bg-[#0d0e18]/92 backdrop-blur-lg border border-white/15 rounded-full px-3 sm:px-3.5 py-2 shadow-xl overflow-x-auto">
-        <span class="text-[11px] font-mono text-slate-400 hidden sm:inline whitespace-nowrap">MOOD</span>
-        <button type="button" data-mood="original"
-          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-white cursor-pointer transition">원본</button>
-        <button type="button" data-mood="midnight"
-          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">심야</button>
-        <button type="button" data-mood="vivid"
-          class="mood-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-300 hover:text-white cursor-pointer transition">선명</button>
-        <span class="w-px h-4 bg-white/15 mx-0.5 shrink-0"></span>
+      <div id="introControlBar"
+        class="hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#0d0e18]/90 backdrop-blur-lg border border-white/15 rounded-full px-3 py-2 shadow-2xl">
         <button type="button" id="btnToggleVideoMute"
-          class="hidden whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 cursor-pointer transition"
-          title="배경 영상 소리 켜기/끄기">
-          🔇 음소거
+          class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 cursor-pointer transition"
+          title="오프닝 영상 소리 켜기/끄기">
+          🔊 소리 켜짐
         </button>
-        <button type="button" id="btnReplaceHero"
-          class="whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 border border-sky-400/30 cursor-pointer transition"
-          title="이미지(PNG/JPG) 또는 동영상(MP4/WebM)을 선택하거나 화면에 드래그하세요">
-          🎬 이미지/영상 넣기
+        <button type="button" id="btnSkipIntro"
+          class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 hover:opacity-90 cursor-pointer transition shadow-md"
+          title="오프닝 건너뛰기">
+          Skip →
+        </button>
+        <button type="button" id="btnCloseReplay"
+          class="hidden whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer transition"
+          title="원래 보던 화면으로 돌아가기">
+          ✕ 닫기 (원래 화면으로)
         </button>
       </div>
     </main>
