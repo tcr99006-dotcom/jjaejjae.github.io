@@ -132,49 +132,14 @@
       <!-- 방송 컷 전환 플래시 오버레이 -->
       <div id="camCutFlash" class="pointer-events-none absolute inset-0 z-50 bg-sky-200 opacity-0"></div>
 
-      <!-- 서브 페이지 배경용 암막 커튼 질감 레이어 (공간 통일감 유지) -->
+      <!-- 서브 페이지 & 오프닝 공통 암막 커튼 배경 -->
       <div id="subStageBackdrop"
-        class="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 studio-curtain">
-        <div class="absolute inset-0 bg-[#070912]/80"></div>
-      </div>
-
-      <!-- 풀블리드 방송 오프닝 레이어 (종료/스킵 시 우측 하단 PIP 미니 모니터로 축소됨) -->
-      <div id="heroStageLayer" class="overflow-hidden group bg-[#080a12]">
-        <!-- 방송 오프닝 인트로 동영상 (최초 진입 시 1회 재생 후 PIP 축소) -->
-        <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" playsinline
-          class="absolute inset-0 w-full h-full object-contain lg:object-cover object-center lg:object-[58%_center] scale-100 lg:scale-[1.03] transition duration-500 mood-original"></video>
-
-        <!-- 좌측 메뉴와 자연스럽게 이어지는 소프트 페이드 + 상하단 비네팅 -->
-        <div id="heroVignette"
-          class="pointer-events-none absolute inset-0 studio-vignette transition-opacity duration-300"></div>
-
-        <!-- PIP 모드 전용 미니 배지 & 호버 다시 보기 오버레이 -->
-        <div id="pipOverlayUi"
-          class="hidden absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20 flex flex-col justify-between p-2.5">
-          <div class="flex items-center justify-between">
-            <span
-              class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-500 onair-dot"></span>
-              CAM 01 · INTRO
-            </span>
-          </div>
-
-          <!-- 호버 시 은은하게 떠오르는 다시 보기 안내 -->
-          <div class="pip-replay-hint">
-            <span
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-sky-400/50 text-xs font-bold text-white shadow-lg backdrop-blur-md">
-              ▶ 오프닝 다시 보기
-            </span>
-          </div>
-
-          <div class="text-[11px] font-medium text-slate-300/90 truncate">
-            클릭하여 오프닝 재생
-          </div>
-        </div>
+        class="pointer-events-none absolute inset-0 z-0 opacity-100 transition-opacity duration-300 studio-curtain">
+        <div class="absolute inset-0 bg-[#05070e]/92"></div>
       </div>
 
       <!-- 상단 멀티캠 스위처 메타 바 -->
-      <header class="relative z-20 shrink-0 flex items-center justify-between gap-3 px-6 sm:px-10 pt-5 pb-3">
+      <header class="relative z-20 shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 pt-4 pb-2">
         <div class="flex items-center gap-2.5">
           <div
             class="text-[11px] font-mono text-slate-200 flex items-center gap-2 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
@@ -187,6 +152,81 @@
           SHIN JAEHO · PRODUCT &amp; SYSTEM PLANNER
         </div>
       </header>
+
+      <!-- 오프닝 전용 팟캐스트 브로드캐스트 상단 타이틀 바 -->
+      <div id="introStudioBanner"
+        class="relative z-20 shrink-0 px-5 sm:px-8 pt-1 pb-2.5 flex flex-wrap items-end justify-between gap-2">
+        <div class="min-w-0">
+          <p id="introBannerBadge"
+            class="text-[11px] font-mono font-bold text-sky-400 tracking-widest uppercase">
+            EP.00 · OPENING BROADCAST
+          </p>
+          <h2 class="text-lg sm:text-xl font-black text-white tracking-tight leading-snug mt-0.5 truncate">
+            복잡함을 명쾌함으로, 비효율을 프로세스로
+          </h2>
+        </div>
+        <div
+          class="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+          <span class="inline-flex items-end gap-0.5 h-3 intro-wave-bars">
+            <span class="eq-bar w-0.5 h-full rounded-full bg-sky-400"></span>
+            <span class="eq-bar w-0.5 h-full rounded-full bg-pink-400"></span>
+            <span class="eq-bar w-0.5 h-full rounded-full bg-sky-300"></span>
+            <span class="eq-bar w-0.5 h-full rounded-full bg-pink-300"></span>
+          </span>
+          <span class="text-[11px] font-mono text-slate-300">STUDIO INTRO · 16:9 HD</span>
+        </div>
+      </div>
+
+      <!-- 방송 오프닝 모니터 레이어 (스튜디오 프레임 유지 · 종료/스킵 시 우측 하단 PIP로 축소) -->
+      <div id="heroStageLayer" class="group">
+        <div class="intro-monitor-frame relative overflow-hidden bg-[#060811]">
+          <!-- 방송 오프닝 인트로 동영상 (16:9 원본 비율 · 최초 진입 시 1회 재생 후 PIP 무음 반복) -->
+          <video id="heroStudioVideo" src="./ver0.4.mp4" preload="auto" playsinline
+            class="hero-video-media absolute inset-0 w-full h-full object-contain object-center transition duration-500 mood-original"></video>
+
+          <!-- 은은한 가장자리 비네팅 -->
+          <div id="heroVignette"
+            class="pointer-events-none absolute inset-0 studio-vignette transition-opacity duration-300"></div>
+
+          <!-- 방송 모니터 코너 인디케이터 (오프닝 풀화면 전용, PIP 전환 시 숨김) -->
+          <div id="monitorLiveHud"
+            class="pointer-events-none absolute inset-x-3.5 top-3 flex items-center justify-between">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-white tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500 onair-dot"></span>
+              REC · LIVE FEED
+            </span>
+            <span
+              class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300">
+              CH.085 · ON AIR
+            </span>
+          </div>
+
+          <!-- PIP 모드 전용 미니 배지 & 호버 다시 보기 오버레이 -->
+          <div id="pipOverlayUi"
+            class="hidden absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20 flex flex-col justify-between p-2.5">
+            <div class="flex items-center justify-between">
+              <span
+                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] font-mono text-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 onair-dot"></span>
+                CAM 01 · INTRO
+              </span>
+            </div>
+
+            <!-- 호버 시 은은하게 떠오르는 다시 보기 안내 -->
+            <div class="pip-replay-hint">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-sky-400/50 text-xs font-bold text-white shadow-lg backdrop-blur-md">
+                ▶ 오프닝 다시 보기
+              </span>
+            </div>
+
+            <div class="text-[11px] font-medium text-slate-300/90 truncate">
+              클릭하여 오프닝 재생
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- ================================================================= -->
       <!-- 1-Depth 서브 채널 뷰 (우측 화면 전환 영역: HOST / EPISODES / GUESTBOOK) -->
@@ -360,25 +400,55 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- 우측 하단 오프닝 컨트롤 바 (오프닝/다시 보기 중에만 표시) -->
+      <!-- 하단 팟캐스트 온에어 큐 데크 (오프닝/다시 보기 중에만 표시) -->
       <!-- ================================================================= -->
       <div id="introControlBar"
-        class="hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-[#0d0e18]/90 backdrop-blur-lg border border-white/15 rounded-full px-3 py-2 shadow-2xl">
-        <button type="button" id="btnToggleVideoMute"
-          class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 cursor-pointer transition"
-          title="오프닝 영상 소리 켜기/끄기">
-          🔊 소리 켜짐
-        </button>
-        <button type="button" id="btnSkipIntro"
-          class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 hover:opacity-90 cursor-pointer transition shadow-md"
-          title="오프닝 건너뛰기">
-          Skip →
-        </button>
-        <button type="button" id="btnCloseReplay"
-          class="hidden whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer transition"
-          title="원래 보던 화면으로 돌아가기">
-          ✕ 닫기 (원래 화면으로)
-        </button>
+        class="hidden mt-auto relative z-40 shrink-0 px-4 sm:px-8 pb-4 pt-2">
+        <div
+          class="max-w-5xl mx-auto rounded-2xl bg-[#0d1020]/90 backdrop-blur-xl border border-white/12 shadow-[0_14px_40px_rgba(0,0,0,0.55)] px-4 sm:px-5 py-3 space-y-2.5">
+          <!-- 상단: 다음 코너 큐 안내 + 스튜디오 컨트롤 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="introNextBadge"
+                class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300 tracking-wider shrink-0">
+                NEXT UP
+              </span>
+              <p id="introGuideText" class="text-xs sm:text-[13px] text-slate-200 leading-snug truncate">
+                오프닝 방송 후 <strong class="text-white font-bold">HOST PROFILE</strong> 코너로 자동 전환됩니다
+              </p>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <button type="button" id="btnToggleVideoMute"
+                class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.07] hover:bg-white/[0.15] text-slate-100 border border-white/15 cursor-pointer transition"
+                title="오프닝 오디오 켜기/끄기">
+                🔊 소리 켜짐
+              </button>
+              <button type="button" id="btnSkipIntro"
+                class="whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 hover:opacity-90 cursor-pointer transition shadow-md"
+                title="오프닝 건너뛰고 프로필 보기">
+                Skip →
+              </button>
+              <button type="button" id="btnCloseReplay"
+                class="hidden whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer transition"
+                title="원래 보던 화면으로 돌아가기">
+                ✕ 닫기 (원래 화면으로)
+              </button>
+            </div>
+          </div>
+
+          <!-- 하단: 팟캐스트 타임코드 트랙 -->
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-mono text-pink-400 tracking-wider shrink-0">ON AIR</span>
+            <div id="introProgressTrack"
+              class="relative flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden cursor-pointer"
+              title="클릭하여 재생 위치 이동">
+              <div id="introProgressFill"
+                class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-pink-500 transition-[width] duration-200 ease-linear"></div>
+            </div>
+            <span id="introTimeText" class="text-[11px] font-mono text-slate-300 tabular-nums shrink-0">00:00 / 00:10</span>
+          </div>
+        </div>
       </div>
     </main>
   </div>

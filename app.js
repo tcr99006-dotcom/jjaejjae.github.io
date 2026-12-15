@@ -60,7 +60,15 @@
   // =========================================================================
   const heroStudioVideo = document.getElementById('heroStudioVideo');
   const studioStage = document.getElementById('studioStage');
+  const introStudioBanner = document.getElementById('introStudioBanner');
+  const introBannerBadge = document.getElementById('introBannerBadge');
+  const monitorLiveHud = document.getElementById('monitorLiveHud');
   const introControlBar = document.getElementById('introControlBar');
+  const introNextBadge = document.getElementById('introNextBadge');
+  const introProgressTrack = document.getElementById('introProgressTrack');
+  const introProgressFill = document.getElementById('introProgressFill');
+  const introTimeText = document.getElementById('introTimeText');
+  const introGuideText = document.getElementById('introGuideText');
   const btnToggleVideoMute = document.getElementById('btnToggleVideoMute');
   const btnSkipIntro = document.getElementById('btnSkipIntro');
   const btnCloseReplay = document.getElementById('btnCloseReplay');
@@ -89,6 +97,7 @@
     iconPause?.classList.toggle('hidden', !playing);
     iconPlay?.classList.toggle('hidden', playing);
     eqBars?.classList.toggle('eq-paused', !playing);
+    introStudioBanner?.querySelector('.intro-wave-bars')?.classList.toggle('eq-paused', !playing);
   }
 
   function updateVideoMuteButton() {
@@ -100,11 +109,59 @@
     }
   }
 
+  function formatMediaTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+    const total = Math.floor(seconds);
+    const m = String(Math.floor(total / 60)).padStart(2, '0');
+    const s = String(total % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function updateIntroProgressUi() {
+    if (!heroStudioVideo) return;
+    const duration = Number.isFinite(heroStudioVideo.duration) ? heroStudioVideo.duration : 0;
+    const current = Number.isFinite(heroStudioVideo.currentTime) ? heroStudioVideo.currentTime : 0;
+    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+
+    if (introProgressFill) {
+      introProgressFill.style.width = `${pct}%`;
+    }
+    if (introTimeText) {
+      introTimeText.textContent = `${formatMediaTime(current)} / ${duration > 0 ? formatMediaTime(duration) : '00:10'}`;
+    }
+    if (introGuideText) {
+      const remaining = duration > 0 ? Math.max(0, Math.ceil(duration - current)) : null;
+      if (viewMode === 'replay') {
+        introGuideText.innerHTML = remaining !== null && remaining > 0
+          ? `다시 보기가 끝나면 <strong class="text-white font-bold">직전 코너</strong>로 자동 복귀합니다 <span class="text-slate-400 font-mono">(${remaining}초)</span>`
+          : `다시 보기가 끝나면 <strong class="text-white font-bold">직전 코너</strong>로 자동 복귀합니다`;
+      } else {
+        introGuideText.innerHTML = remaining !== null && remaining > 0
+          ? `오프닝 방송 후 <strong class="text-white font-bold">HOST PROFILE</strong> 코너로 자동 전환됩니다 <span class="text-slate-400 font-mono">(${remaining}초)</span>`
+          : `오프닝 방송 후 <strong class="text-white font-bold">HOST PROFILE</strong> 코너로 자동 전환됩니다`;
+      }
+    }
+  }
+
   function updateIntroControlBar() {
-    const isOpeningOverlay = hasConfirmedAudioGate && (viewMode === 'intro' || viewMode === 'replay');
+    const isIntroOrReplay = viewMode === 'intro' || viewMode === 'replay';
+    const isOpeningOverlay = hasConfirmedAudioGate && isIntroOrReplay;
+
+    introStudioBanner?.classList.toggle('hidden', !isIntroOrReplay);
+    monitorLiveHud?.classList.toggle('hidden', !isIntroOrReplay);
+    if (introBannerBadge) {
+      introBannerBadge.textContent = viewMode === 'replay' ? 'REPLAY · OPENING BROADCAST' : 'EP.00 · OPENING BROADCAST';
+    }
+    if (introNextBadge) {
+      introNextBadge.textContent = viewMode === 'replay' ? 'RETURN TO' : 'NEXT UP';
+    }
+
     introControlBar?.classList.toggle('hidden', !isOpeningOverlay);
     btnSkipIntro?.classList.toggle('hidden', viewMode !== 'intro');
     btnCloseReplay?.classList.toggle('hidden', viewMode !== 'replay');
+    if (isOpeningOverlay) {
+      updateIntroProgressUi();
+    }
   }
 
   function enterPipMutedLoop({ keepPlaying = true } = {}) {
@@ -141,6 +198,13 @@
       if (heroStudioVideo.videoWidth && heroStudioVideo.videoHeight && studioStage) {
         studioStage.style.setProperty('--hero-aspect', `${heroStudioVideo.videoWidth} / ${heroStudioVideo.videoHeight}`);
       }
+      updateIntroProgressUi();
+    });
+
+    heroStudioVideo.addEventListener('timeupdate', () => {
+      if (viewMode === 'intro' || viewMode === 'replay') {
+        updateIntroProgressUi();
+      }
     });
 
     heroStudioVideo.addEventListener('ended', () => {
@@ -159,6 +223,17 @@
       }
     });
   }
+
+  introProgressTrack?.addEventListener('click', (e) => {
+    if (!heroStudioVideo || !Number.isFinite(heroStudioVideo.duration) || heroStudioVideo.duration <= 0) return;
+    const rect = introProgressTrack.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    try {
+      heroStudioVideo.currentTime = ratio * heroStudioVideo.duration;
+      updateIntroProgressUi();
+    } catch (err) {}
+  });
 
   btnToggleVideoMute?.addEventListener('click', () => {
     if (!heroStudioVideo) return;
@@ -942,8 +1017,8 @@
     if (heroStageLayer) heroStageLayer.title = '';
     pipOverlayUi?.classList.add('hidden');
     heroVignette?.classList.remove('opacity-0');
-    subStageBackdrop?.classList.remove('opacity-100');
-    subStageBackdrop?.classList.add('opacity-0');
+    subStageBackdrop?.classList.add('opacity-100');
+    subStageBackdrop?.classList.remove('opacity-0');
     subStageView?.classList.add('hidden');
 
     if (mode === 'intro') {
