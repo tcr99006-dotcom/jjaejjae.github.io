@@ -294,69 +294,46 @@
               <p class="text-xs font-mono text-sky-400 tracking-widest uppercase">01 · HOST SUMMARY</p>
               <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">Profile Summary</h2>
             </div>
-            <span class="text-xs font-mono text-slate-400">TOTAL CAREER · 8Y 5M</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+              TOTAL CAREER · 8Y 5M
+            </span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-6 space-y-5">
-              <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7">
-                <h3 class="text-lg font-bold text-sky-400 mb-3">About Me</h3>
-                <p class="text-base text-slate-200 leading-relaxed">
-                  8년 5개월 간 금융, 커머스, 공공 등 다양한 도메인에서 기획 및 PMO 업무를 수행해 왔습니다. 단순한 화면 기획을 넘어 팀의 커뮤니케이션을 조율하고 업무 프로세스(Jira/Notion)를 체계화하여
-                  <strong class="text-white font-extrabold">"지연 및 결함 0%"</strong>를 이끌어내는 관리형 기획자입니다.
-                </p>
-              </div>
+          <!-- 강(Focal Point): About Me 풀와이드 히어로 카드 -->
+          <div class="rounded-3xl bg-gradient-to-br from-sky-500/10 via-white/[0.04] to-pink-500/10 border border-sky-400/25 p-6 sm:p-8 shadow-xl">
+            <p class="text-xs font-mono font-bold text-sky-400 tracking-widest uppercase mb-3">ABOUT ME</p>
+            <h3 class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug tracking-tight">
+              복잡한 정책과 협업을 프로세스로 정리해
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-pink-300">안정적인 서비스 오픈</span>을
+              이끄는 기획자입니다.
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3.5 max-w-4xl">
+              8년 5개월 간 금융, 커머스, 공공 등 다양한 도메인에서 기획 및 PMO 업무를 수행해 왔습니다.
+              단순한 화면 기획을 넘어 팀의 커뮤니케이션을 조율하고, Jira · Notion 기반의 업무 체계를 정립해 일정 지연과 시행착오를 줄입니다.
+            </p>
+          </div>
 
-              <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7">
-                <h3 class="text-lg font-bold text-sky-400 mb-4">Service Scope</h3>
-                <div class="flex flex-wrap gap-2.5">
-                  <span class="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-sm font-semibold text-slate-100">Finance / Fintech</span>
-                  <span class="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-sm font-semibold text-slate-100">Commerce Platform</span>
-                  <span class="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-sm font-semibold text-slate-100">Public &amp; B2B Service</span>
-                  <span class="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-sm font-semibold text-slate-100">Back-office (Admin)</span>
-                  <span class="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-sm font-semibold text-slate-100">Web3 / NFT</span>
-                </div>
+          <!-- 중·약(Supporting): Service Scope & Tools & Skill 균형 비율 2열 (1.3 : 1) -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-4">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+              <h3 class="text-xs font-mono font-bold text-slate-400 tracking-widest uppercase mb-3">SERVICE SCOPE</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-200">Finance / Fintech</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-200">Commerce Platform</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-200">Public &amp; B2B Service</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-200">Back-office (Admin)</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-200">Web3 / NFT</span>
               </div>
             </div>
 
-            <div class="lg:col-span-6 space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6">
-                  <h3 class="text-base font-bold text-sky-400 mb-2">Education</h3>
-                  <p class="text-lg font-extrabold text-white">계명대학교 졸업</p>
-                  <p class="text-sm text-slate-400 mt-1">경제금융학과</p>
-                </div>
-                <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6">
-                  <h3 class="text-base font-bold text-sky-400 mb-2">Core Competency</h3>
-                  <p class="text-lg font-extrabold text-white">UX/UI 설계 &amp; PMO</p>
-                  <p class="text-sm text-slate-400 mt-1">프로세스 최적화 리딩</p>
-                </div>
-              </div>
-
-              <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-7">
-                <h3 class="text-lg font-bold text-sky-400 mb-4">Tools &amp; Skill</h3>
-                <ul class="space-y-3 text-sm sm:text-base text-slate-300">
-                  <li class="flex items-start gap-3">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-pink-500/15 border border-pink-400/30 text-pink-300 font-mono text-xs font-bold shrink-0 mt-0.5">FG</span>
-                    <span><strong class="text-white">Figma</strong> 화면 설계, 컴포넌트화, 프로토타이핑</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold shrink-0 mt-0.5">JR</span>
-                    <span><strong class="text-white">Jira / Confluence</strong> 이슈 트래킹, 스프린트 관리</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-slate-500/20 border border-white/20 text-slate-200 font-mono text-xs font-bold shrink-0 mt-0.5">NT</span>
-                    <span><strong class="text-white">Notion</strong> 운영 업무 위키화, 대시보드 구축</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs font-bold shrink-0 mt-0.5">MS</span>
-                    <span><strong class="text-white">MS Office</strong> PPT 기획서 작성 및 데이터 정리</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold shrink-0 mt-0.5">FE</span>
-                    <span><strong class="text-white">HTML / CSS</strong> 퍼블리싱 이해를 통한 개발 소통</span>
-                  </li>
-                </ul>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+              <h3 class="text-xs font-mono font-bold text-slate-400 tracking-widest uppercase mb-3">TOOLS &amp; SKILL</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-100">Figma</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-100">Jira / Confluence</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-100">Notion</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-100">MS Office</span>
+                <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-[13px] font-semibold text-slate-100">HTML / CSS</span>
               </div>
             </div>
           </div>
