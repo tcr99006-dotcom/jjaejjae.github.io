@@ -460,11 +460,20 @@
           </span>
         </div>
 
-        <div class="space-y-3.5">
-          ${EPISODES.map((ep, idx) => `
-            <button type="button" data-ep-index="${idx}" class="episode-card w-full text-left group rounded-3xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/45 p-5 sm:p-6 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
-              <div class="flex items-start gap-4 min-w-0">
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500/25 to-pink-500/25 border border-white/15 flex items-center justify-center text-sky-300 group-hover:scale-105 transition">
+        <div class="space-y-3">
+          ${EPISODES.map((ep, idx) => {
+            const meta = ep.meta || {};
+            const metaBadges = [
+              meta.field ? { label: '분야', value: meta.field, cls: 'bg-sky-500/10 border-sky-400/25 text-sky-200', labelCls: 'text-sky-400' } : null,
+              meta.type ? { label: '유형', value: meta.type, cls: 'bg-emerald-500/10 border-emerald-400/25 text-emerald-200', labelCls: 'text-emerald-400' } : null,
+              meta.myRole ? { label: '역할', value: meta.myRole, cls: 'bg-pink-500/10 border-pink-400/25 text-pink-200', labelCls: 'text-pink-400' } : null,
+              meta.tool ? { label: '툴', value: meta.tool, cls: 'bg-amber-500/10 border-amber-400/25 text-amber-200', labelCls: 'text-amber-400' } : null
+            ].filter(Boolean);
+
+            return `
+            <button type="button" data-ep-index="${idx}" class="episode-card w-full text-left group rounded-3xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-sky-400/45 p-4 sm:p-5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer">
+              <div class="flex items-start sm:items-center gap-4 min-w-0">
+                <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500/25 to-pink-500/25 border border-white/15 flex items-center justify-center text-sky-300 group-hover:scale-105 transition">
                   <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                     <polygon points="6,4 20,12 6,20"></polygon>
                   </svg>
@@ -472,22 +481,23 @@
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs font-mono font-bold text-sky-400">${ep.ep}</span>
-                    <span class="text-xs font-mono text-slate-400">${ep.company} · ${ep.role}</span>
+                    <span class="text-xs font-mono text-slate-400">${ep.company}</span>
                     <span class="text-xs font-mono text-slate-500">${ep.period}</span>
                   </div>
-                  <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-sky-300 transition leading-snug">${ep.title}</h3>
-                  <p class="text-sm text-slate-400 mt-1.5 line-clamp-2">${ep.summary}</p>
-                  <div class="flex flex-wrap gap-1.5 mt-3">
-                    ${ep.tags.map((tag) => `<span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-xs text-slate-300">#${tag}</span>`).join('')}
+                  <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-sky-300 transition leading-snug">${ep.title}</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2.5">
+                    ${metaBadges.map((b) => `
+                      <span class="px-2.5 py-1 rounded-full border text-xs font-medium ${b.cls}">${b.value}</span>
+                    `).join('')}
                   </div>
                 </div>
               </div>
-              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pl-16 sm:pl-0">
-                <span class="text-xs font-mono text-slate-400 bg-black/35 px-2.5 py-1 rounded-full border border-white/10">${ep.duration}</span>
-                <span class="text-xs font-semibold text-sky-300 group-hover:translate-x-0.5 transition">상세 보기 →</span>
+              <div class="flex items-center justify-end shrink-0 pl-14 sm:pl-0">
+                <span class="text-xs font-semibold text-sky-300 group-hover:translate-x-0.5 transition whitespace-nowrap">상세 보기 →</span>
               </div>
             </button>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -840,7 +850,7 @@
     if (modalMeta) modalMeta.textContent = `${ep.company} · ${ep.role} · ${ep.period}`;
     if (modalTitle) modalTitle.textContent = ep.title;
     if (nowPlayingTitle) nowPlayingTitle.textContent = `${ep.ep} ${ep.title}`;
-    if (nowPlayingTime) nowPlayingTime.textContent = ep.duration;
+    if (nowPlayingTime) nowPlayingTime.textContent = ep.ep;
 
     renderEpisodeModalBody();
     episodeModal.classList.remove('hidden');

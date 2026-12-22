@@ -21,9 +21,15 @@ window.PORTFOLIO_DATA = {
       company: '(주)핀테크',
       role: '사업기획팀 과장(PO)',
       period: '2025.04 – 2026.09',
-      duration: '08:05',
+      duration: '18개월',
       domain: '금융 / 마이데이터',
-      tags: ['데이터 정의서', 'Figma 공통 가이드', '외부 환율 API', '어뷰징 룰'],
+      meta: {
+        field: '금융',
+        type: '신규 구축 · WEB/APP',
+        myRole: 'PO · UX/UI 기획',
+        tool: 'Figma'
+      },
+      tags: ['금융', '신규 구축 · WEB/APP', 'PO · UX/UI 기획', 'Figma'],
       summary:
         '마이데이터 연동 주식 커뮤니티 웹/앱의 핵심 데이터 정책(21개 지표 산식·어뷰징 제외 기준)과 Figma 기반 UI 공통 가이드를 수립해 개발·디자인 간 해석 오차를 차단했습니다.',
       policyPoints: [
@@ -56,9 +62,15 @@ window.PORTFOLIO_DATA = {
       company: '(주)핀테크',
       role: '사업기획팀 과장(PO)',
       period: '2025.02 – 2026.09',
-      duration: '07:42',
+      duration: '20개월',
       domain: '금융 / 모바일 APP',
-      tags: ['PO 리딩', '스크래핑 예외분기', '시스템 어드민', 'Jira 도입'],
+      meta: {
+        field: '금융',
+        type: '신규 구축 · APP/Admin',
+        myRole: 'PO · UX/UI 기획',
+        tool: 'Figma · FigJam'
+      },
+      tags: ['금융', '신규 구축 · APP/Admin', 'PO · UX/UI 기획', 'Figma · FigJam'],
       summary:
         '불명확했던 초기 요건을 정책·예외 기준으로 재명세하고, 외부 서류 스크래핑 연동과 시스템 어드민 공통 가이드·전자계약 프로세스까지 통합 설계해 정식 오픈을 완수했습니다.',
       policyPoints: [
@@ -91,9 +103,15 @@ window.PORTFOLIO_DATA = {
       company: '아이웍스인터렉티브',
       role: '기획팀 과장',
       period: '2024.10 – 2025.01',
-      duration: '05:30',
+      duration: '4개월',
       domain: '공공 / 웹 및 Admin',
-      tags: ['공공 시스템', '관리자 백오피스', '테스트 시나리오', '결함 0%'],
+      meta: {
+        field: '공공',
+        type: '신규 구축 · 웹/Admin',
+        myRole: 'UX/UI 기획 · QA',
+        tool: 'PPT · Excel'
+      },
+      tags: ['공공', '신규 구축 · 웹/Admin', 'UX/UI 기획 · QA', 'PPT · Excel'],
       summary:
         '검사 응시자 웹과 기관 관리자 백오피스 업무 흐름을 기획하고, 개발 완료 전 단계별 테스트 시나리오와 QA 검수 기준을 사전 수립해 기간 내 결함 0%로 완료했습니다.',
       policyPoints: [
@@ -125,9 +143,15 @@ window.PORTFOLIO_DATA = {
       company: '플립커뮤니케이션즈',
       role: '운영팀 책임(PL)',
       period: '2024.01 – 2024.07',
-      duration: '06:50',
+      duration: '7개월',
       domain: '커머스 / 리테일 플랫폼',
-      tags: ['운영 PL', 'Notion VOC 일원화', 'Figma 도입', '앱 메인 리뉴얼'],
+      meta: {
+        field: '커머스',
+        type: '운영 · 앱 리뉴얼',
+        myRole: '운영 PL',
+        tool: 'Figma · Notion · PPT'
+      },
+      tags: ['커머스', '운영 · 앱 리뉴얼', '운영 PL', 'Figma · Notion · PPT'],
       summary:
         '여러 채널로 흩어져 유입되던 현업 요청과 고객 VOC를 Notion으로 일원화하고, 트래픽·VOC 데이터를 근거로 스타필드 모바일 앱 메인 리뉴얼을 리딩했습니다.',
       policyPoints: [
@@ -159,9 +183,15 @@ window.PORTFOLIO_DATA = {
       company: '기대소프트 → 아이웍스',
       role: '기획파트 과장',
       period: '2023.06 – 2023.12',
-      duration: '07:15',
+      duration: '7개월',
       domain: '공공 / 대용량 포털',
-      tags: ['전사 UI 가이드', '공시 데이터 시각화', '복합 필터링', '대용량 IA'],
+      meta: {
+        field: '공공',
+        type: '포털 리뉴얼',
+        myRole: 'UX/UI 기획',
+        tool: 'PPT'
+      },
+      tags: ['공공', '포털 리뉴얼', 'UX/UI 기획', 'PPT'],
       summary:
         '방대한 대학·학과·전형 공시 메타데이터를 직관적으로 탐색할 수 있도록 대시보드와 다중 조건 필터링 구조를 설계하고, 포털 전사 UI 공통 가이드를 정립했습니다.',
       policyPoints: [
@@ -194,9 +224,15 @@ window.PORTFOLIO_DATA = {
       company: '기대소프트',
       role: '기획팀 과장(PMO/UX)',
       period: '2021.08 – 2023.09',
-      duration: '09:10',
+      duration: '26개월',
       domain: '금융 / Web3 · 대형 SI',
-      tags: ['70명 규모 PMO', 'OK페이 월렛복구', 'NFT 어드민', 'Figma 표준화'],
+      meta: {
+        field: '금융',
+        type: '대형 구축 · 리뉴얼',
+        myRole: 'PMO · UX/UI 기획',
+        tool: 'Figma · PPT'
+      },
+      tags: ['금융', '대형 구축 · 리뉴얼', 'PMO · UX/UI 기획', 'Figma · PPT'],
       summary:
         '70명 규모 교보생명 앱 리뉴얼의 6개 파트 브릿지 PMO부터 OK페이 월렛 복구 예외 분기·NFT 어드민, 한화금융 오렌지터치 Figma 설계 표준화까지 수행했습니다.',
       policyPoints: [
@@ -228,9 +264,15 @@ window.PORTFOLIO_DATA = {
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임 · UX/UI 기획',
       period: '2020.10 – 2021.07',
-      duration: '05:45',
+      duration: '10개월',
       domain: '금융 / 뱅킹 APP',
-      tags: ['외환(환전·송금)', '학습 곡선 고려 UX', '기획 지연율 0%', '고객만족도 우수'],
+      meta: {
+        field: '금융',
+        type: '뱅킹 APP 리뉴얼',
+        myRole: 'UX/UI 기획',
+        tool: 'PPT · Excel'
+      },
+      tags: ['금융', '뱅킹 APP 리뉴얼', 'UX/UI 기획', 'PPT · Excel'],
       overview: {
         team: '총 약 23명 (PM 1, PMO 2, 기획 4, 디자인 3, 퍼블 3, 개발 10)',
         contribution: '고객 요구사항 정의 40% / UX/UI 기획 40%',
@@ -262,9 +304,15 @@ window.PORTFOLIO_DATA = {
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임 · UX/UI 기획',
       period: '2020.05 – 2020.10',
-      duration: '05:20',
+      duration: '6개월',
       domain: '금융 / 뱅킹 APP',
-      tags: ['포인트·혜택 재구성', 'IA 전면 개편', '마케팅 활용도 상승', '운영 연속 수주'],
+      meta: {
+        field: '금융',
+        type: '카드 APP 리뉴얼',
+        myRole: 'UX/UI 기획',
+        tool: 'PPT · Excel'
+      },
+      tags: ['금융', '카드 APP 리뉴얼', 'UX/UI 기획', 'PPT · Excel'],
       overview: {
         team: '총 약 27명 (PM 1, 기획 6, 디자인 3, 퍼블 2, 개발 15)',
         contribution: '고객 요구사항 정의 40% / UX/UI 기획 40%',
@@ -296,9 +344,15 @@ window.PORTFOLIO_DATA = {
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임',
       period: '2020.05 – 2021.07',
-      duration: '04:30',
+      duration: '15개월',
       domain: '금융 / 웹 표준·접근성',
-      tags: ['웹접근성 인증', 'KWCAG 심사 대응', '웹 표준 개선', '단기 인증 취득'],
+      meta: {
+        field: '금융',
+        type: '웹 표준 · 접근성 인증',
+        myRole: '웹접근성 기획',
+        tool: 'PPT · Excel'
+      },
+      tags: ['금융', '웹 표준 · 접근성 인증', '웹접근성 기획', 'PPT · Excel'],
       summary:
         '신한카드 마이카 서비스의 웹 표준 및 한국형 웹 콘텐츠 접근성 지침(KWCAG) 심사 항목별 결함을 전수 검토하고, 퍼블리싱·개발팀과의 신속한 협의로 단기간 내 웹접근성 인증 마크를 취득했습니다.',
       policyPoints: [
