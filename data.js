@@ -263,7 +263,7 @@ window.PORTFOLIO_DATA = {
       title: "KB국민은행 'KB스타뱅킹' 외환 파트 리뉴얼",
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임 · UX/UI 기획',
-      period: '2020.10 – 2021.07',
+      period: '2020.12 – 2021.07',
       duration: '10개월',
       domain: '금융 / 뱅킹 APP',
       meta: {
@@ -340,10 +340,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       ep: 'EP.01',
-      title: "신한카드 '마이카' 웹 표준 및 웹접근성(KWCAG) 인증",
+      title: "신한카드 '마이카' 웹 표준 및 웹접근성 인증",
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임',
-      period: '2020.05 – 2021.07',
+      period: '2020.11 – 2020.11',
       duration: '15개월',
       domain: '금융 / 웹 표준·접근성',
       meta: {
