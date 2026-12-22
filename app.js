@@ -622,6 +622,11 @@
     `;
   }
 
+  function resolveDeliverableSrc(src) {
+    if (!src) return '';
+    return src.startsWith('data:') ? src : encodeURI(src);
+  }
+
   function isLightboxOpen() {
     return Boolean(deliverableLightbox && !deliverableLightbox.classList.contains('hidden'));
   }
@@ -647,16 +652,18 @@
     lightboxCanvas?.classList.toggle('is-zoomed', isZoomed);
 
     if (activeItem.imageData) {
+      const resolvedSrc = resolveDeliverableSrc(activeItem.imageData);
+      const isLightSurface = activeItem.surface === 'light';
       const sizeStyle = isZoomed
         ? `width:${Math.round(lightboxZoom * 84)}vw;max-width:none;max-height:none;height:auto;`
         : 'max-width:92vw;max-height:80vh;width:auto;height:auto;';
       lightboxMediaWrap.innerHTML = `
         <img
-          src="${activeItem.imageData}"
+          src="${resolvedSrc}"
           alt="${activeItem.title}"
           draggable="false"
           style="${sizeStyle}"
-          class="block rounded-xl shadow-2xl border border-white/10 select-none"
+          class="block rounded-xl shadow-2xl border border-white/10 select-none ${isLightSurface ? 'bg-slate-100/95 p-4 sm:p-6' : ''}"
         />
       `;
     } else {
@@ -734,9 +741,9 @@
           </div>
 
           <!-- 메인 산출물 스테이지 (최대 면적 확보 + 클릭 시 전체화면 확대) -->
-          <div id="deliverablePreviewStage" class="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-0 rounded-2xl overflow-hidden bg-[#04060c] border border-white/10 flex items-center justify-center group cursor-zoom-in">
+          <div id="deliverablePreviewStage" class="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-0 rounded-2xl overflow-hidden ${activeItem.imageData && activeItem.surface === 'light' ? 'bg-slate-100/95' : 'bg-[#04060c]'} border border-white/10 flex items-center justify-center group cursor-zoom-in">
             ${activeItem.imageData
-              ? `<img src="${activeItem.imageData}" alt="${activeItem.title}" class="w-full h-full object-contain p-1 sm:p-2 transition duration-200" />`
+              ? `<img src="${resolveDeliverableSrc(activeItem.imageData)}" alt="${activeItem.title}" class="w-full h-full object-contain ${activeItem.surface === 'light' ? 'p-4 sm:p-6' : 'p-1 sm:p-2'} transition duration-200" />`
               : buildDeliverableWireframeSvg(ep, activeItem)
             }
             <div class="pointer-events-none absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] font-medium text-slate-200 opacity-0 group-hover:opacity-100 transition">
