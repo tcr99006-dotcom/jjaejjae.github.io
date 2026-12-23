@@ -13,10 +13,10 @@ window.PORTFOLIO_DATA = {
     contact: { label: 'CAM 04 · ON-AIR LINE', dotClass: 'bg-amber-400' }
   },
 
-  // 주요 프로젝트 에피소드 (09)
+  // 주요 프로젝트 에피소드 (11)
   EPISODES: [
     {
-      ep: 'EP.09',
+      ep: 'EP.11',
       title: "마이데이터 주식 커뮤니티 'X815' 데이터·UI 공통 가이드",
       company: '(주)핀테크',
       role: '사업기획팀 과장(PO)',
@@ -57,7 +57,7 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      ep: 'EP.08',
+      ep: 'EP.10',
       title: "대출지원 플랫폼 '파피노스' PO 기획 및 어드민 표준화",
       company: '(주)핀테크',
       role: '사업기획팀 과장(PO)',
@@ -98,7 +98,7 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      ep: 'EP.07',
+      ep: 'EP.09',
       title: "한국가정진흥원 '인적성 검사정보 시스템' 기획 및 무결함 QA",
       company: '아이웍스인터렉티브',
       role: '기획팀 과장',
@@ -138,7 +138,7 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      ep: 'EP.06',
+      ep: 'EP.08',
       title: '신세계 스타필드 웹·앱 운영 PL 및 메인 리뉴얼',
       company: '플립커뮤니케이션즈',
       role: '운영팀 책임(PL)',
@@ -178,7 +178,7 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      ep: 'EP.05',
+      ep: 'EP.07',
       title: "대학교육협회 '어디가' 포털 전사 UI 공통 가이드 및 리뉴얼",
       company: '기대소프트 → 아이웍스',
       role: '기획파트 과장',
@@ -219,42 +219,143 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      ep: 'EP.04',
-      title: '교보생명 PMO · OK페이(Web3) · 한화금융 대형 구축',
+      ep: 'EP.06',
+      title: "OK금융그룹 'OK페이' (Web3/NFT) 고도화",
       company: '기대소프트',
-      role: '기획팀 과장(PMO/UX)',
-      period: '2021.08 – 2023.09',
-      duration: '26개월',
-      domain: '금융 / Web3 · 대형 SI',
+      role: '기획팀 과장 · UX/UI 기획',
+      period: '2023.01 – 2023.09',
+      duration: '9개월',
+      domain: '금융 / Web3 · 플랫폼',
       meta: {
         field: '금융',
-        type: '대형 구축 · 리뉴얼',
-        myRole: 'PMO · UX/UI 기획',
-        tool: 'Figma · PPT'
+        type: 'Web3/NFT 고도화',
+        myRole: 'UX/UI 기획',
+        tool: 'PPT'
       },
-      tags: ['금융', '대형 구축 · 리뉴얼', 'PMO · UX/UI 기획', 'Figma · PPT'],
+      tags: ['금융', 'Web3/NFT 고도화', 'UX/UI 기획', 'PPT'],
       summary:
-        '70명 규모 교보생명 앱 리뉴얼의 6개 파트 브릿지 PMO부터 OK페이 월렛 복구 예외 분기·NFT 어드민, 한화금융 오렌지터치 Figma 설계 표준화까지 수행했습니다.',
+        'OK금융그룹 Web3·NFT 플랫폼 OK페이 고도화 프로젝트에서 월렛 생성·복구 예외 분기 프로세스와 NFT 거래·복구 관리 어드민(Admin) 화면을 기획했습니다.',
       policyPoints: [
-        'OK페이 본인인증·앱 재설치·관리자 수동 복구 상태 전이 플로우차트 및 NFT 거래·복구관리 Admin 기획',
-        '교보생명 6개 개발 파트별로 엇갈리던 화면목록과 산출물 양식을 공통 포맷·진척률 기준으로 통합'
+        '신규 가입·기존 회원 앱 재설치·휴대폰 본인인증·ARS 인증 등 회원 상태별 월렛 생성 및 복구 상태 전이 플로우차트 설계',
+        '사용자 복구구문 입력 실패 시 관리자 수동 복구 요청으로 이어지는 이중 복구 경로와 예외 케이스 정의',
+        'NFT 거래 내역 조회 및 월렛 복구 요청 처리용 백오피스(Admin) 화면 설계'
       ],
       collabPoints: [
-        '한화금융서비스 오렌지터치 구축 현장에 Figma를 도입해 와이어프레임·화면설계 리드타임 대폭 단축',
-        '기획·디자인·퍼블리싱과 6개 개발 파트 간 커뮤니케이션 병목 해소 및 일정 정상화'
+        '화면 설계에 앞서 백엔드 데이터 흐름과 엣지 케이스를 프로세스 다이어그램으로 먼저 정리해 개발 파트와의 해석 차이를 줄임',
+        'Web3·월렛 복구 도메인의 복잡한 예외 상황을 체계적으로 분기해 운영 이슈를 사전에 차단'
       ],
       deliverables: [
         {
           title: 'OK페이 월렛 생성·복구 상태 분기 플로우',
-          caption: '회원 상태 판별, 사용자 구문·관리자 수동 복구 경로 이중화 설계',
+          caption: '회원 상태 판별, 사용자 복구구문 및 관리자 수동 복구 경로 이중화 설계',
           accent: '#f472b6',
           imageData: null
+        }
+      ]
+    },
+    {
+      ep: 'EP.05',
+      title: "한화금융서비스 '오랜지터치' 신규 구축",
+      company: '기대소프트',
+      role: '기획팀 과장 · 기획 및 PMO',
+      period: '2022.01 – 2022.12',
+      duration: '12개월',
+      domain: '금융 / 모바일 APP',
+      meta: {
+        field: '금융',
+        type: '신규 구축 · APP',
+        myRole: 'UX/UI 기획 · PMO',
+        tool: 'Figma'
+      },
+      tags: ['금융', '신규 구축 · APP', 'UX/UI 기획 · PMO', 'Figma'],
+      overview: {
+        team: '총 16명 (PM 1, PMO/기획 1, 기획 4, 디자인 2, 퍼블 3, 개발 5)',
+        contribution: '고객 요구사항 70% / 서비스 구조 설계 60% / 프로젝트 관리 70%',
+        tools: 'Figma'
+      },
+      summary:
+        '한화금융서비스 영업지원 앱 ‘오랜지터치’ 신규 구축에서 핵심 UX/UI 설계와 PMO 역할을 병행했습니다. 프로젝트에 Figma를 도입해 파트 간 협업 흐름을 정리하고, 납기 내 완수해 고객사 계약 연장 제안까지 이끌었습니다.',
+      policyPoints: [
+        '고객사 요구사항을 명확히 정의하고 서비스 전체 구조 및 핵심 화면 설계를 리딩',
+        '프로젝트 내 Figma를 도입해 각 파트와의 수정 프로세스와 커뮤니케이션 효율화',
+        'PMO 역할을 병행하며 파트 간 협업 조율 및 단계별 진척도 관리 수행'
+      ],
+      collabPoints: [
+        '설계 및 소통 30% 절감 : Figma 도입으로 화면 수정 및 협업 리드타임 단축',
+        '지연율 0% 달성 : 체계적인 PMO 리딩으로 납기 준수 및 안정적 오픈 완수',
+        '프로젝트 관리 역량을 인정받아 고객사로부터 계약 연장 제안 수주'
+      ],
+      deliverables: [
+        {
+          title: '고객등록 프로세스 플로우차트',
+          caption: '셀프·직접 등록, 성인·기등록 판별, 가족 DB 연동 및 동의요청(셀프 동의/SMS 인증) 분기 흐름도',
+          accent: '#f97316',
+          imageData: './Episodes/한화금융/고객등록 프로세스.png'
         },
         {
-          title: '대형 SI 6개 파트 산출물 통합 관리표',
-          caption: '70명 규모 프로젝트의 화면목록·진척률·이슈 추적 표준 포맷',
+          title: '화면설계서 · 메모/일정 관리',
+          caption: '고객별 메모 조회·중요 즐겨찾기·기간 필터·다중 삭제 및 알럿 분기까지 정의한 Figma 기능 명세',
           accent: '#38bdf8',
-          imageData: null
+          imageData: './Episodes/한화금융/화면설계서_1.png'
+        },
+        {
+          title: '화면설계서 · 고객 보장현황',
+          caption: '보유계약 유무 분기, 계약상태 필터(전체/유지/완납), 보고서 발송 및 안내 팝업 상세 명세',
+          accent: '#10b981',
+          imageData: './Episodes/한화금융/화면설계서_2.png'
+        },
+        {
+          title: '화면설계서 · MY+ 홈',
+          caption: 'FP 등급·포인트·쿠폰, 바른활동 캠페인(진행중/완료 UI), 미션·기본활동 리워드 화면 명세',
+          accent: '#ec4899',
+          imageData: './Episodes/한화금융/화면설계서_3.png'
+        },
+        {
+          title: '화면목록(IA) · 진척관리표',
+          caption: '1~4Depth 메뉴 구조, 화면ID, 1·2차 범위 및 단계별 일정·진척률을 통합 관리한 PMO 산출물',
+          accent: '#a855f7',
+          imageData: './Episodes/한화금융/화면목록.png'
+        }
+      ]
+    },
+    {
+      ep: 'EP.04',
+      title: '교보생명 APP 리뉴얼',
+      company: '기대소프트',
+      role: '기획팀 과장 · 기획/PMO 브릿지',
+      period: '2021.08 – 2021.12',
+      duration: '5개월',
+      domain: '금융 / 모바일 APP',
+      meta: {
+        field: '금융',
+        type: '대형 APP 리뉴얼',
+        myRole: 'PMO · 브릿지 기획',
+        tool: 'PPT · Excel'
+      },
+      tags: ['금융', '대형 APP 리뉴얼', 'PMO · 브릿지 기획', 'PPT · Excel'],
+      overview: {
+        team: '총 70명 (PM 1, PMO 3, 기획/디자인/퍼블 16, 개발 약 50)',
+        contribution: '일정관리 70% / 협업 조율 50% / 산출물 관리 50% / QA 리딩 60%',
+        tools: 'PPT, Excel'
+      },
+      summary:
+        '총 70명 규모의 교보생명 앱 리뉴얼 프로젝트에서 기획·디자인·퍼블리싱과 개발 파트 사이를 잇는 PMO 브릿지 역할을 맡았습니다. 산출물 양식 표준화와 체계적인 진척·QA 관리로 대형 조직 내 업무 그레이존 이슈를 정리했습니다.',
+      policyPoints: [
+        '70명 규모의 대형 조직 내 기획·디자인·퍼블리싱과 개발 파트 간 커뮤니케이션 브릿지 역할 수행',
+        '문서 파편화를 막기 위해 파트별로 엇갈리던 화면목록과 산출물 양식을 공통 포맷으로 표준화',
+        '체계적인 진척률 관리와 QA 진행으로 개발팀과의 이슈에 대응'
+      ],
+      collabPoints: [
+        '의사결정 20% 단축 : 파트 간 브릿지 조율로 커뮤니케이션 병목 해소',
+        '표준화 도입을 통해 거대 조직 내 업무 경계가 모호해지는 UI/UX 파트 그레이존 이슈 해소'
+      ],
+      deliverables: [
+        {
+          title: '교보생명 APP 리뉴얼 화면',
+          caption: '보안 정책상 실제 산출물 대신 리뉴얼 오픈된 앱 화면으로 대체하였습니다.',
+          accent: '#38bdf8',
+          surface: 'light',
+          imageData: './Episodes/교보생명/교보생명.png'
         }
       ]
     },
