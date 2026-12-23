@@ -663,7 +663,7 @@
           alt="${activeItem.title}"
           draggable="false"
           style="${sizeStyle}"
-          class="block rounded-xl shadow-2xl border border-white/10 select-none ${isLightSurface ? 'bg-slate-100/95 p-4 sm:p-6' : ''}"
+          class="protected-deliverable block rounded-xl shadow-2xl border border-white/10 select-none ${isLightSurface ? 'bg-slate-100/95 p-4 sm:p-6' : ''}"
         />
       `;
     } else {
@@ -741,9 +741,9 @@
           </div>
 
           <!-- 메인 산출물 스테이지 (최대 면적 확보 + 클릭 시 전체화면 확대) -->
-          <div id="deliverablePreviewStage" class="relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-0 rounded-2xl overflow-hidden ${activeItem.imageData && activeItem.surface === 'light' ? 'bg-slate-100/95' : 'bg-[#04060c]'} border border-white/10 flex items-center justify-center group cursor-zoom-in">
+          <div id="deliverablePreviewStage" class="protected-deliverable relative flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-0 rounded-2xl overflow-hidden ${activeItem.imageData && activeItem.surface === 'light' ? 'bg-slate-100/95' : 'bg-[#04060c]'} border border-white/10 flex items-center justify-center group cursor-zoom-in">
             ${activeItem.imageData
-              ? `<img src="${resolveDeliverableSrc(activeItem.imageData)}" alt="${activeItem.title}" class="w-full h-full object-contain ${activeItem.surface === 'light' ? 'p-4 sm:p-6' : 'p-1 sm:p-2'} transition duration-200" />`
+              ? `<img src="${resolveDeliverableSrc(activeItem.imageData)}" alt="${activeItem.title}" draggable="false" class="protected-deliverable w-full h-full object-contain ${activeItem.surface === 'light' ? 'p-4 sm:p-6' : 'p-1 sm:p-2'} transition duration-200" />`
               : buildDeliverableWireframeSvg(ep, activeItem)
             }
             <div class="pointer-events-none absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] font-medium text-slate-200 opacity-0 group-hover:opacity-100 transition">
@@ -938,6 +938,25 @@
       lightboxCanvas.classList.remove('is-dragging');
     });
   }
+
+  // 산출물 이미지 우클릭 저장 및 드래그 방지
+  function blockDeliverableSave(e) {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    const isProtectedArea = Boolean(
+      target.closest('#deliverablePreviewStage') ||
+      target.closest('#deliverableLightbox') ||
+      target.closest('.protected-deliverable')
+    );
+    if (!isProtectedArea) return;
+    e.preventDefault();
+    if (e.type === 'contextmenu') {
+      showToast('🔒 대외비 보호를 위해 산출물 이미지는 저장할 수 없습니다.');
+    }
+  }
+
+  document.addEventListener('contextmenu', blockDeliverableSave);
+  document.addEventListener('dragstart', blockDeliverableSave);
 
   btnCloseModal?.addEventListener('click', closeEpisodeModal);
   episodeModal?.addEventListener('click', (e) => {

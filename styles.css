@@ -296,3 +296,13 @@ body {
   cursor: grabbing;
   user-select: none;
 }
+
+/* ==========================================================================
+ * 산출물 이미지 보호 (드래그·모바일 롱프레스 저장 차단)
+ * ========================================================================== */
+.protected-deliverable {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
