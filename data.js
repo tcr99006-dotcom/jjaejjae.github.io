@@ -205,16 +205,28 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: '대학 공시 정보 대시보드 화면설계서',
-          caption: '외부 공시 8대 지표 시각화 및 결측치 예외 처리 명세',
+          title: '대학정보 조회 화면설계서 (PC)',
+          caption: '다중 필터·실시간 건수 집계·대학 상세 리스트·하단 대학비교 플로팅 바(최대 3개) 화면 설계',
           accent: '#38bdf8',
-          imageData: null
+          imageData: './Episodes/대학교육협회/PC)대학학과전형_화면설계서_1.png'
         },
         {
-          title: '설치학과 다중 필터링 조회 설계서',
-          caption: '학년도·계열 복합 조건 조회 및 일반대/전문대 유형별 카드 분기',
+          title: '대학·학과·전형 공통 필터 케이스 정의',
+          caption: '대학구분·나의 검색조건·접힘/펼침·전체선택·라디오·드롭다운 등 필터 상태별 UI 공통 규칙 명세',
           accent: '#818cf8',
-          imageData: null
+          imageData: './Episodes/대학교육협회/PC)대학학과전형_화면설계서_2.png'
+        },
+        {
+          title: '지도검색 메인 화면설계서 (PC)',
+          caption: '대학·학과 검색, 최근 검색어, 인기·관심 리스트, 다중 필터 및 지도 마커 연동 메인 화면 설계',
+          accent: '#10b981',
+          imageData: './Episodes/대학교육협회/PC)지도검색_화면설계서_2.png'
+        },
+        {
+          title: '지도검색 리스트 카드 상세 케이스',
+          caption: '인기/관심·학교/학과 검색 결과별 카드 상태, 검색어 강조, 클릭 시 지도 포커스·관심대학 인터랙션 명세',
+          accent: '#f59e0b',
+          imageData: './Episodes/대학교육협회/PC)지도검색_화면설계서_1.png'
         }
       ]
     },
