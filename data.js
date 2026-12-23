@@ -234,11 +234,11 @@ window.PORTFOLIO_DATA = {
       },
       tags: ['금융', 'Web3/NFT 고도화', 'UX/UI 기획', 'PPT'],
       summary:
-        'OK금융그룹 Web3·NFT 플랫폼 OK페이 고도화 프로젝트에서 월렛 생성·복구 예외 분기 프로세스와 NFT 거래·복구 관리 어드민(Admin) 화면을 기획했습니다.',
+        'OK금융그룹 Web3·NFT 플랫폼 OK페이 고도화 프로젝트에서 월렛 생성·복구 예외 분기 프로세스와 NFT 거래·복구 관리 어드민 화면을 기획했습니다.',
       policyPoints: [
         '신규 가입·기존 회원 앱 재설치·휴대폰 본인인증·ARS 인증 등 회원 상태별 월렛 생성 및 복구 상태 전이 플로우차트 설계',
         '사용자 복구구문 입력 실패 시 관리자 수동 복구 요청으로 이어지는 이중 복구 경로와 예외 케이스 정의',
-        'NFT 거래 내역 조회 및 월렛 복구 요청 처리용 백오피스(Admin) 화면 설계'
+        'NFT 거래 내역 조회 및 월렛 복구 요청 처리용 백오피스 화면 설계'
       ],
       collabPoints: [
         '화면 설계에 앞서 백엔드 데이터 흐름과 엣지 케이스를 프로세스 다이어그램으로 먼저 정리해 개발 파트와의 해석 차이를 줄임',
@@ -246,10 +246,28 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: 'OK페이 월렛 생성·복구 상태 분기 플로우',
-          caption: '회원 상태 판별, 사용자 복구구문 및 관리자 수동 복구 경로 이중화 설계',
+          title: '월렛 생성·복구 프로세스 플로우차트',
+          caption: '회원가입·앱 재설치·월렛 생성·복구구문 백업 및 관리자 수동 복구 분기 전체 흐름도',
           accent: '#f472b6',
-          imageData: null
+          imageData: './Episodes/OK금융그룸/프로세스.png'
+        },
+        {
+          title: '화면설계서 · 월렛 홈 (APP)',
+          caption: 'dNFT 프로필·월렛 주소(QR)·복구구문 백업 여부별 안내 및 머니/NFT 탭 상세 명세',
+          accent: '#38bdf8',
+          imageData: './Episodes/OK금융그룸/화면설계서_1.png'
+        },
+        {
+          title: '화면설계서 · 관리자 복구 요청 (APP)',
+          caption: '복구 요청 접수, 관리자 승인 완료 알림(PUSH/SMS) 및 월렛 재생성 약관 동의 흐름 명세',
+          accent: '#f97316',
+          imageData: './Episodes/OK금융그룸/화면설계서_2.png'
+        },
+        {
+          title: '어드민 설계서 · Wallet 복구관리',
+          caption: '복구상태·요청일 필터, 기존/신규 월렛 주소·잔여 자산 조회 및 일괄 복구 승인 백오피스 명세',
+          accent: '#10b981',
+          imageData: './Episodes/OK금융그룸/어드민 설계서.png'
         }
       ]
     },
