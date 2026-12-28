@@ -1185,6 +1185,16 @@
     }
   }
 
+  const btnBrandIntro = document.getElementById('btnBrandIntro');
+
+  btnBrandIntro?.addEventListener('click', () => {
+    hasConfirmedAudioGate = true;
+    dismissSoundConfirmModal();
+    closeEpisodeModal();
+    startOpeningVideo(viewMode === 'menu' ? 'replay' : viewMode, { muted: false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   navButtons.forEach((btn) => {
     btn.addEventListener('click', () => switchMenu(btn.dataset.menu || 'about'));
   });
