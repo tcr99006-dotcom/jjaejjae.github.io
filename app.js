@@ -532,24 +532,29 @@
               <p class="text-xl font-extrabold text-white mt-1 truncate">tcr99006@naver.com</p>
               <p class="text-xs text-slate-400 mt-1">이력서·산출물 요청 시 24시간 내 회신</p>
             </div>
-            <button type="button" data-copy="tcr99006@naver.com" data-label="이메일" class="copy-btn px-4 py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/35 text-xs font-bold text-pink-300 transition cursor-pointer shrink-0">
-              복사하기
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="mailto:tcr99006@naver.com" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-100 transition">
+                메일 쓰기
+              </a>
+              <button type="button" data-copy="tcr99006@naver.com" data-label="이메일" class="copy-btn px-4 py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/35 text-xs font-bold text-pink-300 transition cursor-pointer">
+                복사하기
+              </button>
+            </div>
           </div>
         </div>
 
         <form id="guestbookForm" class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-lg font-bold text-white">🎙️ 스튜디오에 메시지 남기기</h3>
-            <span class="text-xs font-mono text-emerald-400">● OPEN FOR OPPORTUNITIES</span>
+            <span class="text-xs font-mono text-emerald-400">● tcr99006@naver.com 직통 발송</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input type="text" id="gbName" required placeholder="성함 / 소속 (예: 홍길동 · OO팀)" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-            <input type="text" id="gbContact" placeholder="회신받을 이메일 또는 연락처" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <input type="text" id="gbName" name="name" required placeholder="성함 / 소속 (예: 홍길동 · OO팀)" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+            <input type="text" id="gbContact" name="contact" placeholder="회신받을 이메일 또는 연락처" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
           </div>
-          <textarea id="gbMessage" rows="4" required placeholder="면접 일정, 포지션 안내, 포트폴리오 피드백 등을 자유롭게 남겨주세요." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 resize-none"></textarea>
+          <textarea id="gbMessage" name="message" rows="4" required placeholder="면접 일정, 포지션 안내, 포트폴리오 피드백 등을 자유롭게 남겨주세요." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 resize-none"></textarea>
           <div class="flex justify-end">
-            <button type="submit" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 text-sm font-extrabold hover:opacity-90 transition cursor-pointer shadow-lg">
+            <button type="submit" id="btnSubmitGuestbook" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-500 text-slate-950 text-sm font-extrabold hover:opacity-90 disabled:opacity-50 transition cursor-pointer shadow-lg">
               ON-AIR 메시지 전송
             </button>
           </div>
@@ -571,7 +576,6 @@
   const btnCloseModal = document.getElementById('btnCloseModal');
   const btnPrevEp = document.getElementById('btnPrevEp');
   const btnNextEp = document.getElementById('btnNextEp');
-  const deliverableFileInput = document.getElementById('deliverableFileInput');
   const nowPlayingTitle = document.getElementById('nowPlayingTitle');
   const nowPlayingTime = document.getElementById('nowPlayingTime');
 
@@ -734,9 +738,6 @@
               <button type="button" id="btnToggleNotes" class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full ${isNotesCollapsed ? 'bg-pink-500/20 border-pink-400/40 text-pink-200' : 'bg-white/[0.07] hover:bg-white/[0.15] border-white/15 text-slate-200'} border text-xs font-semibold transition cursor-pointer" title="우측 설명 영역 접기/펼치기">
                 ${isNotesCollapsed ? '⤡ 설명 펼치기' : '⤢ 이미지 넓게'}
               </button>
-              <button type="button" id="btnUploadDeliverable" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-300 transition cursor-pointer">
-                🖼️ 이미지 넣기
-              </button>
             </div>
           </div>
 
@@ -821,7 +822,6 @@
       </div>
     `;
 
-    modalBody.querySelector('#btnUploadDeliverable')?.addEventListener('click', () => deliverableFileInput?.click());
     modalBody.querySelector('#btnOpenLightbox')?.addEventListener('click', openDeliverableLightbox);
     modalBody.querySelector('#btnToggleNotes')?.addEventListener('click', () => {
       isNotesCollapsed = !isNotesCollapsed;
@@ -867,23 +867,6 @@
     closeDeliverableLightbox();
     episodeModal?.classList.add('hidden');
   }
-
-  deliverableFileInput?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const ep = EPISODES[currentEpIndex];
-      if (ep?.deliverables?.[currentDeliverableIndex]) {
-        ep.deliverables[currentDeliverableIndex].imageData = ev.target?.result;
-        renderEpisodeModalBody();
-        if (isLightboxOpen()) renderLightboxContent();
-        showToast('🖼️ 산출물 이미지가 미리보기에 적용되었습니다.');
-      }
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  });
 
   // 라이트박스 줌 / 슬라이드 / 드래그 패닝 컨트롤
   function setLightboxZoom(nextZoom) {
@@ -1143,12 +1126,55 @@
         subStageContent.querySelectorAll('.copy-btn').forEach((btn) => {
           btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy, btn.dataset.label));
         });
-        subStageContent.querySelector('#guestbookForm')?.addEventListener('submit', (e) => {
+        subStageContent.querySelector('#guestbookForm')?.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const nameInput = subStageContent.querySelector('#gbName');
-          const name = nameInput?.value?.trim() || '방문자';
-          showToast(`🎙️ ${name}님의 메시지가 스튜디오에 접수되었습니다! 빠르게 회신드리겠습니다.`);
-          e.target.reset();
+          const form = e.target;
+          const name = subStageContent.querySelector('#gbName')?.value?.trim() || '방문자';
+          const contact = subStageContent.querySelector('#gbContact')?.value?.trim() || '미기재';
+          const message = subStageContent.querySelector('#gbMessage')?.value?.trim() || '';
+          const submitBtn = subStageContent.querySelector('#btnSubmitGuestbook');
+          const recipientEmail = 'tcr99006@naver.com';
+
+          const openMailtoFallback = () => {
+            const subject = encodeURIComponent(`[포트폴리오 문의] ${name}님의 메시지`);
+            const body = encodeURIComponent(`보낸 분: ${name}\n연락처/이메일: ${contact}\n\n${message}`);
+            window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+          };
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '전송 중...';
+          }
+
+          try {
+            const res = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify({
+                name,
+                contact,
+                message,
+                _subject: `[포트폴리오 문의] ${name}님의 메시지`,
+                _template: 'table',
+                _captcha: 'false'
+              })
+            });
+
+            if (!res.ok) throw new Error('Email dispatch failed');
+            showToast(`✅ ${recipientEmail}으로 메시지가 발송되었습니다! 빠르게 회신드리겠습니다.`);
+            form.reset();
+          } catch (err) {
+            showToast('✉️ 기본 메일 앱으로 연결합니다. 전송 버튼을 눌러 발송해 주세요.');
+            openMailtoFallback();
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'ON-AIR 메시지 전송';
+            }
+          }
         });
       }
 

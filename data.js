@@ -153,7 +153,7 @@ window.PORTFOLIO_DATA = {
       ep: 'EP.09',
       title: "한국가정진흥원 '인적성 검사정보 시스템' 기획 및 무결함 QA",
       company: '아이웍스인터렉티브',
-      role: '기획팀 과장',
+      role: '기획팀 대리',
       period: '2024.10 – 2025.01',
       duration: '4개월',
       domain: '공공 / 웹 및 Admin',
@@ -339,31 +339,31 @@ window.PORTFOLIO_DATA = {
           title: '월렛 생성·복구 프로세스 플로우차트',
           caption: '회원가입·앱 재설치·월렛 생성·복구구문 백업 및 관리자 수동 복구 분기 전체 흐름도',
           accent: '#f472b6',
-          imageData: './Episodes/OK금융그룸/프로세스.png'
+          imageData: './Episodes/OK금융그룹/프로세스.png'
         },
         {
           title: '화면설계서 · 월렛 홈 (APP)',
           caption: 'dNFT 프로필·월렛 주소(QR)·복구구문 백업 여부별 안내 및 머니/NFT 탭 상세 명세',
           accent: '#38bdf8',
-          imageData: './Episodes/OK금융그룸/화면설계서_1.png'
+          imageData: './Episodes/OK금융그룹/화면설계서_1.png'
         },
         {
           title: '화면설계서 · 관리자 복구 요청 (APP)',
           caption: '복구 요청 접수, 관리자 승인 완료 알림(PUSH/SMS) 및 월렛 재생성 약관 동의 흐름 명세',
           accent: '#f97316',
-          imageData: './Episodes/OK금융그룸/화면설계서_2.png'
+          imageData: './Episodes/OK금융그룹/화면설계서_2.png'
         },
         {
           title: '어드민 설계서 · Wallet 복구관리',
           caption: '복구상태·요청일 필터, 기존/신규 월렛 주소·잔여 자산 조회 및 일괄 복구 승인 백오피스 명세',
           accent: '#10b981',
-          imageData: './Episodes/OK금융그룸/어드민 설계서.png'
+          imageData: './Episodes/OK금융그룹/어드민 설계서.png'
         }
       ]
     },
     {
       ep: 'EP.05',
-      title: "한화금융서비스 '오랜지터치' 신규 구축",
+      title: "한화금융서비스 '오렌지터치' 신규 구축",
       company: '기대소프트',
       role: '기획팀 과장 · 기획 및 PMO',
       period: '2022.01 – 2022.12',
@@ -382,7 +382,7 @@ window.PORTFOLIO_DATA = {
         tools: 'Figma'
       },
       summary:
-        '한화금융서비스 영업지원 앱 ‘오랜지터치’ 신규 구축에서 핵심 UX/UI 설계와 PMO 역할을 병행했습니다. 프로젝트에 Figma를 도입해 파트 간 협업 흐름을 정리하고, 납기 내 완수해 고객사 계약 연장 제안까지 이끌었습니다.',
+        '한화금융서비스 영업지원 앱 ‘오렌지터치’ 신규 구축에서 핵심 UX/UI 설계와 PMO 역할을 병행했습니다. 프로젝트에 Figma를 도입해 파트 간 협업 흐름을 정리하고, 납기 내 완수해 고객사 계약 연장 제안까지 이끌었습니다.',
       policyPoints: [
         '고객사 요구사항을 명확히 정의하고 서비스 전체 구조 및 핵심 화면 설계를 리딩',
         '프로젝트 내 Figma를 도입해 각 파트와의 수정 프로세스와 커뮤니케이션 효율화',
@@ -554,7 +554,7 @@ window.PORTFOLIO_DATA = {
       title: "신한카드 '마이카' 웹 표준 및 웹접근성 인증",
       company: '미디어포스 얼라이언스',
       role: '기획팀 선임',
-      period: '2020.11 – 2020.11',
+      period: '2020.11',
       duration: '15개월',
       domain: '금융 / 웹 표준·접근성',
       meta: {
@@ -604,17 +604,18 @@ window.PORTFOLIO_DATA = {
     { period: '21.08 – 23.09', company: '기대소프트', role: '기획팀 과장' }
   ],
 
-  // 주요 프로젝트 히스토리 테이블 (10건)
+  // 주요 프로젝트 히스토리 테이블 (11건)
   PROJECT_HISTORY: [
+    { period: '25.04 - 26.09', name: "마이데이터 주식 커뮤니티 'X815' 기획", company: '(주)핀테크', domain: '금융 / 마이데이터', role: 'PO · UX/UI 기획' },
     { period: '25.02 - 26.09', name: "자사 모바일 대출지원 '파피노스' APP 기획", company: '(주)핀테크', domain: '금융 / 모바일 APP', role: 'UX/UI 기획' },
     { period: '24.10 - 25.01', name: '한국가정진흥원 인적성 검사정보 시스템', company: '아이웍스', domain: '공공 / 웹 및 Admin', role: '기획 및 QA' },
     { period: '24.08 - 24.10', name: '현대엔지니어링 내부 업무관리 툴 고도화', company: '앵커스', domain: '제조·건설 / B2B 사내툴', role: '기획 파트장' },
     { period: '24.01 - 24.07', name: '신세계 스타필드 홈페이지/APP 유지보수 및 운영', company: '플립커뮤니케이션즈', domain: '커머스 / 플랫폼', role: '운영 파트 PL' },
     { period: '23.06 - 23.12', name: "대학교육협회 '어디가' 포털 리뉴얼", company: '아이웍스', domain: '공공 / 포털', role: 'UX/UI 기획' },
     { period: '23.01 - 23.09', name: "OK금융그룹 'OK페이' (Web3/NFT) 고도화", company: '기대소프트', domain: '금융 / 플랫폼', role: 'UX/UI 기획' },
-    { period: '22.01 - 22.12', name: "한화금융서비스 '오랜지터치' 신규 구축", company: '기대소프트', domain: '금융 / 모바일 APP', role: '기획 및 PMO' },
+    { period: '22.01 - 22.12', name: "한화금융서비스 '오렌지터치' 신규 구축", company: '기대소프트', domain: '금융 / 모바일 APP', role: '기획 및 PMO' },
     { period: '21.08 - 21.12', name: '교보생명 APP 리뉴얼', company: '기대소프트', domain: '금융 / 모바일 APP', role: '기획/PMO 브릿지' },
-    { period: '20.10 - 21.07', name: "KB국민은행 'KB스타뱅킹' 외환 파트 리뉴얼", company: '미디어포스', domain: '금융 / 뱅킹 APP', role: 'UX/UI 기획' },
+    { period: '20.12 - 21.07', name: "KB국민은행 'KB스타뱅킹' 외환 파트 리뉴얼", company: '미디어포스', domain: '금융 / 뱅킹 APP', role: 'UX/UI 기획' },
     { period: '20.05 - 20.10', name: "NH농협카드 '스마트앱' 리뉴얼", company: '미디어포스', domain: '금융 / 뱅킹 APP', role: 'UX/UI 기획' }
   ]
 };
