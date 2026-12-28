@@ -43,16 +43,28 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: '21개 핵심 지표 데이터 정의서',
-          caption: '외부 환율 API 출처, 수익률 산식, 제약조건(>=0), 어뷰징 제외 기준 명세표',
+          title: '핵심 지표 데이터 정의서',
+          caption: '한국수출입은행 환율 API 출처, 기간별 시간평잔 수익률 가중치 산식, 제약조건(>=0) 및 활동지수 어뷰징 제외 기준 명세표',
           accent: '#38bdf8',
-          imageData: null
+          imageData: './Episodes/x815/1. 데이터 정의서.png'
+        },
+        {
+          title: '프론트 화면설계서 · 홈 피드',
+          caption: '수익률 상위 10% 포트폴리오·나와 비슷한 투자자·커뮤니티/투자일지 HOT 및 버전별 변경이력까지 포함한 Figma 화면설계서',
+          accent: '#10b981',
+          imageData: './Episodes/x815/2. 프론트_화면설계서_1.png'
+        },
+        {
+          title: '프론트 화면설계서 · 보유현황 (포트폴리오)',
+          caption: '프로필 편집·수익률 상세·방문자 시점 보기·상위 1% 멤버십 분기 및 수정이력을 정의한 Figma 화면설계서',
+          accent: '#f59e0b',
+          imageData: './Episodes/x815/3. 프론트_화면설계서_2.png'
         },
         {
           title: 'WEB/APP Figma UI 공통 가이드',
-          caption: '피드·투자일지·관심종목 전반에 적용된 컴포넌트 및 상태값 표준화 시안',
+          caption: '피드·투자일지·관심종목 전반에 적용된 공통 컴포넌트 및 상태별 인터랙션 가이드 전체 구조',
           accent: '#ec4899',
-          imageData: null
+          imageData: './Episodes/x815/4. 공통가이드.png'
         }
       ]
     },
@@ -84,16 +96,46 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: '전자계약·모집인 다중 분기 플로우차트',
-          caption: '발송 채널·OCR·안면인식·서명 상태 전이 및 예외 케이스 전체 흐름도',
+          title: '프론트 프로세스 플로우차트',
+          caption: '모집인 라운지·비대면 대출지원(스크래핑·신분증 OCR·안면인식·전자서명)·간편서류제출·전자계약 전체 흐름도',
           accent: '#38bdf8',
-          imageData: null
+          imageData: './Episodes/파피노스/1. front_프로세스.png'
         },
         {
-          title: '시스템 어드민(SA) 공통 가이드',
-          caption: '관리자 조회·필터·상태 변경·권한별 제어 규칙 표준 문서',
+          title: '어드민 프로세스 플로우차트',
+          caption: '고객사 어드민(대출신청·약정·지급·간편서류제출) 심사담당자 배정·보완요청·승인/거절·지급 전체 흐름도',
+          accent: '#818cf8',
+          imageData: './Episodes/파피노스/2. admin_프로세스.png'
+        },
+        {
+          title: '제품요구사항 정의서 (PRD)',
+          caption: '모집인라운지·전자계약·동적 폼·감사추적인증서·CI 일치 검증 등 1·2차 기능 요구사항 명세표',
+          accent: '#10b981',
+          imageData: './Episodes/파피노스/3. 제품요구사항 정의서.png'
+        },
+        {
+          title: '프론트 화면설계서 · 서류 제출 목록',
+          caption: '간편서류제출 현황, 기관별 진행내역 타임라인 및 서류보완요청 바텀시트 연동 명세',
+          accent: '#f59e0b',
+          imageData: './Episodes/파피노스/4. front_화면설계서_1.png'
+        },
+        {
+          title: '프론트 화면설계서 · 서류제출 상태별 Case',
+          caption: '제출요청·보완요청·제출완료·기간만료·검토완료 5가지 상태별 카드 UI 및 버튼 분기 정의',
+          accent: '#ec4899',
+          imageData: './Episodes/파피노스/5. front_화면설계서_2.png'
+        },
+        {
+          title: '어드민 화면설계서 · 간편서류제출 목록',
+          caption: '제출일·상태·조건검색 필터, 정렬·페이징, CSV 다운로드 및 상태별 목록 조회 백오피스 명세',
           accent: '#a855f7',
-          imageData: null
+          imageData: './Episodes/파피노스/6.admin_화면설계서_1.png'
+        },
+        {
+          title: '어드민 화면설계서 · 간편서류제출 상세',
+          caption: '심사담당자 변경, 제출서류 뷰어 미리보기·PDF 다운로드 및 상태 변경 히스토리 백오피스 명세',
+          accent: '#06b6d4',
+          imageData: './Episodes/파피노스/6.admin_화면설계서_2.png'
         }
       ]
     },
@@ -124,16 +166,28 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: '검사 응시·관리자 백오피스 화면설계서',
-          caption: '사용자 응시 흐름과 기관 관리자 결과 관리 어드민 통합 IA 및 와이어프레임',
+          title: '어드민 업무 프로세스',
+          caption: '기관 가입 신청·본인인증·유효성 검증·DB 연동 및 한가원 승인/반려 분기 흐름도',
           accent: '#10b981',
-          imageData: null
+          imageData: './Episodes/한국가정진흥원/admin_업무 프로세스.png'
         },
         {
-          title: '단계별 통합 테스트 시나리오(QA)',
-          caption: '권한·예외·데이터 정합성 중심 결함 0% 검수 체크리스트',
+          title: '어드민 화면설계서 · 센터 담당자관리',
+          caption: '등록일·지역·계정상태 필터, 계정 만료일·재신청 횟수, 승인/반려 상태 관리 및 계정 삭제 백오피스 명세',
           accent: '#38bdf8',
-          imageData: null
+          imageData: './Episodes/한국가정진흥원/admin_화면설계서.png'
+        },
+        {
+          title: '프론트 업무 프로세스',
+          caption: '인적성 검사 응시(150문항·시간제한)·통과/재검사 흐름과 관리자 조회·통계 연계 프로세스',
+          accent: '#f59e0b',
+          imageData: './Episodes/한국가정진흥원/front_업무 프로세스.png'
+        },
+        {
+          title: '프론트 화면설계서 · 인적성 검사',
+          caption: 'STEP 1~5 진행률·제한시간 타이머·미응답/시간초과/최종제출 알럿 예외 처리까지 정의한 화면 명세',
+          accent: '#ec4899',
+          imageData: './Episodes/한국가정진흥원/front_화면설계서.png'
         }
       ]
     },
@@ -164,16 +218,11 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         {
-          title: '스타필드 모바일 앱 메인 리뉴얼 시안',
-          caption: '트래픽·고객 VOC 분석 기반 매장·이벤트 탐색 동선 개선 화면설계',
+          title: '스타필드 모바일 앱 화면',
+          caption: '보안 정책상 실제 산출물 대신 운영 및 메인 리뉴얼이 반영된 앱 화면으로 대체하였습니다.',
           accent: '#f472b6',
-          imageData: null
-        },
-        {
-          title: 'Notion 운영 VOC·백로그 대시보드',
-          caption: '현업 요청 일원화, 우선순위 분류 및 인수인계 표준 위키 구조',
-          accent: '#f59e0b',
-          imageData: null
+          surface: 'light',
+          imageData: './Episodes/스타필드/스타필드.png'
         }
       ]
     },

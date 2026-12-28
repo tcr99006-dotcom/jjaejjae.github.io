@@ -755,12 +755,12 @@
             ` : ''}
           </div>
 
-          <!-- 하단 캡션 & 슬라이드 탭 (컴팩트 1단 배치) -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0 pt-0.5">
-            <p class="text-xs text-slate-400 leading-relaxed min-w-0">${activeItem.caption}</p>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <!-- 하단 캡션 & 슬라이드 탭 (고정 높이 2단: 캡션 1줄 + 가로 스크롤 탭) -->
+          <div class="flex flex-col gap-2 shrink-0 pt-0.5 min-w-0">
+            <p class="text-xs text-slate-400 leading-snug truncate" title="${activeItem.caption}">${activeItem.caption}</p>
+            <div class="flex items-center gap-1.5 overflow-x-auto studio-scroll pb-1">
               ${deliverables.map((d, i) => `
-                <button type="button" data-slide-idx="${i}" class="deliverable-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${i === currentDeliverableIndex ? 'bg-sky-500/25 text-sky-200 border border-sky-400/45' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'}">
+                <button type="button" data-slide-idx="${i}" class="deliverable-tab whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${i === currentDeliverableIndex ? 'bg-sky-500/25 text-sky-200 border border-sky-400/45' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'}">
                   ${i + 1}. ${d.title}
                 </button>
               `).join('')}
