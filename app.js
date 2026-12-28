@@ -546,7 +546,7 @@
         <form id="guestbookForm" class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-lg font-bold text-white">🎙️ 스튜디오에 메시지 남기기</h3>
-            <span class="text-xs font-mono text-emerald-400">● tcr99006@naver.com 직통 발송</span>
+            <span class="text-xs font-mono text-emerald-400">● OPEN FOR OPPORTUNITIES</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input type="text" id="gbName" name="name" required placeholder="성함 / 소속 (예: 홍길동 · OO팀)" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
