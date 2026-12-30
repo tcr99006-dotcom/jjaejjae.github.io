@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
       title: "마이데이터 주식 커뮤니티 'X815' 데이터·UI 공통 가이드",
       company: '(주)핀테크',
       role: '사업기획팀 과장(PO)',
-      period: '2025.04 – 2026.09',
+      period: '2026.04 – 2026.09',
       duration: '18개월',
       domain: '금융 / 마이데이터',
       meta: {
