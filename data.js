@@ -592,21 +592,21 @@ window.PORTFOLIO_DATA = {
     { period: '24.10 – 25.01', company: '아이웍스인터렉티브', role: '기획팀 대리' },
     { period: '24.08 – 24.10', company: '앵커스', role: '기획파트 책임' },
     { period: '24.01 – 24.07', company: '플립 커뮤니케이션즈', role: '운영팀 책임(PL)' },
-    { period: '23.06 – 23.12', company: '아이웍스인터렉티브', role: '기획파트 과장' }
+    { period: '23.09 – 23.12', company: '아이웍스인터렉티브', role: '기획파트 과장' }
   ],
 
   // Company Roadmap 하단 행 (초기 → 중기, S자 연결)
   ROADMAP_ROW_2: [
     { period: '18.03 – 18.10', company: '예성멀티컴', role: '온라인마케팅팀 사원' },
-    { period: '18.11 – 19.05', company: '인포랑', role: 'SI사업본부 사원' },
-    { period: '19.06 – 20.04', company: '매스티지', role: '기획팀 사원' },
-    { period: '20.05 – 21.07', company: '미디어포스 얼라이언스', role: '기획팀 선임' },
+    { period: '18.11 – 19.07', company: '인포랑', role: 'SI사업본부 사원' },
+    { period: '19.10 – 20.04', company: '매스티지', role: '기획팀 사원' },
+    { period: '20.05 – 21.07', company: '미디어포스 얼라이언스', role: '기획팀 사원' },
     { period: '21.08 – 23.09', company: '기대소프트', role: '기획팀 과장' }
   ],
 
   // 주요 프로젝트 히스토리 테이블 (11건)
   PROJECT_HISTORY: [
-    { period: '25.04 - 26.09', name: "마이데이터 주식 커뮤니티 'X815' 기획", company: '(주)핀테크', domain: '금융 / 마이데이터', role: 'PO · UX/UI 기획' },
+    { period: '26.04 - 26.09', name: "마이데이터 주식 커뮤니티 'X815' 기획", company: '(주)핀테크', domain: '금융 / 마이데이터', role: 'PO · UX/UI 기획' },
     { period: '25.02 - 26.09', name: "자사 모바일 대출지원 '파피노스' APP 기획", company: '(주)핀테크', domain: '금융 / 모바일 APP', role: 'UX/UI 기획' },
     { period: '24.10 - 25.01', name: '한국가정진흥원 인적성 검사정보 시스템', company: '아이웍스', domain: '공공 / 웹 및 Admin', role: '기획 및 QA' },
     { period: '24.08 - 24.10', name: '현대엔지니어링 내부 업무관리 툴 고도화', company: '앵커스', domain: '제조·건설 / B2B 사내툴', role: '기획 파트장' },
