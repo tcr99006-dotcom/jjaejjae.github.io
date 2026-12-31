@@ -20,8 +20,47 @@
     };
 
   // =========================================================================
-  // 1. 공통 유틸리티 (상태 알림 토스트 & 클립보드 복사)
+  // 1. 공통 유틸리티 (GA4 이벤트 트래킹, 상태 알림 토스트 & 클립보드 복사)
   // =========================================================================
+  const MENU_TRACK_META = {
+    about: { name: 'HOST PROFILE', hash: '#host-profile' },
+    episodes: { name: 'EPISODES', hash: '#episodes' },
+    contact: { name: 'GUESTBOOK', hash: '#guestbook' }
+  };
+
+  function trackEvent(eventName, params = {}) {
+    if (!eventName) return;
+    if (window.__GA_LOCAL_DISABLED__) {
+      if (window.console && typeof console.debug === 'function') {
+        console.debug('[GA4 Local Ignored]', eventName, params);
+      }
+      return;
+    }
+    if (typeof window.gtag !== 'function') return;
+    try {
+      const cleanParams = {};
+      Object.keys(params).forEach((key) => {
+        if (params[key] !== undefined && params[key] !== null) {
+          cleanParams[key] = params[key];
+        }
+      });
+      window.gtag('event', eventName, cleanParams);
+    } catch (e) {
+      // 광고 차단기 등 분석 스크립트 오류 시에도 기존 기능에 영향 없도록 무시
+    }
+  }
+
+  function trackVirtualPageView(menuKey) {
+    const meta = MENU_TRACK_META[menuKey];
+    if (!meta) return;
+    trackEvent('page_view', {
+      page_title: `SHIN JAEHO · ${meta.name}`,
+      page_location: `${window.location.origin}${window.location.pathname}${meta.hash}`,
+      page_path: `${window.location.pathname}${meta.hash}`,
+      menu_name: meta.name
+    });
+  }
+
   const studioToast = document.getElementById('studioToast');
   let toastTimer = null;
 
@@ -208,9 +247,20 @@
     });
 
     heroStudioVideo.addEventListener('ended', () => {
+      const videoDuration = Number.isFinite(heroStudioVideo.duration)
+        ? Math.round(heroStudioVideo.duration * 10) / 10
+        : undefined;
       if (viewMode === 'intro') {
+        trackEvent('intro_complete', {
+          play_mode: 'intro',
+          video_duration: videoDuration
+        });
         finishOpeningToMenu('about');
       } else if (viewMode === 'replay') {
+        trackEvent('intro_complete', {
+          play_mode: 'replay',
+          video_duration: videoDuration
+        });
         finishOpeningToMenu(lastActiveMenu);
       }
     });
@@ -247,6 +297,12 @@
   });
 
   btnSkipIntro?.addEventListener('click', () => {
+    const currentTime = Number.isFinite(heroStudioVideo?.currentTime)
+      ? Math.round(heroStudioVideo.currentTime * 10) / 10
+      : 0;
+    trackEvent('intro_skip', {
+      video_current_time: currentTime
+    });
     finishOpeningToMenu('about');
   });
 
@@ -861,6 +917,12 @@
 
     renderEpisodeModalBody();
     episodeModal.classList.remove('hidden');
+
+    trackEvent('episode_open', {
+      project_id: ep.ep,
+      project_title: ep.title,
+      project_company: ep.company
+    });
   }
 
   function closeEpisodeModal() {
@@ -1081,8 +1143,9 @@
     switchMenu(targetMenu || lastActiveMenu || 'about', { keepPlaying });
   }
 
-  function switchMenu(menuKey, { keepPlaying = true } = {}) {
+  function switchMenu(menuKey, { keepPlaying = true, trackPageView = true } = {}) {
     const validKey = ['about', 'episodes', 'contact'].includes(menuKey) ? menuKey : 'about';
+    const isSameActiveMenu = viewMode === 'menu' && lastActiveMenu === validKey;
     hasConfirmedAudioGate = true;
     dismissSoundConfirmModal();
 
@@ -1092,6 +1155,10 @@
 
     viewMode = 'menu';
     lastActiveMenu = validKey;
+
+    if (trackPageView && !isSameActiveMenu) {
+      trackVirtualPageView(validKey);
+    }
 
     triggerCamCutFlash();
 
@@ -1188,6 +1255,10 @@
   const btnBrandIntro = document.getElementById('btnBrandIntro');
 
   btnBrandIntro?.addEventListener('click', () => {
+    trackEvent('menu_click', {
+      menu_name: 'STUDIO INTRO',
+      menu_key: 'intro'
+    });
     hasConfirmedAudioGate = true;
     dismissSoundConfirmModal();
     closeEpisodeModal();
@@ -1196,7 +1267,51 @@
   });
 
   navButtons.forEach((btn) => {
-    btn.addEventListener('click', () => switchMenu(btn.dataset.menu || 'about'));
+    btn.addEventListener('click', () => {
+      const targetMenu = btn.dataset.menu || 'about';
+      const menuMeta = MENU_TRACK_META[targetMenu];
+      trackEvent('menu_click', {
+        menu_name: menuMeta ? menuMeta.name : targetMenu.toUpperCase(),
+        menu_key: targetMenu
+      });
+      switchMenu(targetMenu);
+    });
+  });
+
+  // 외부 링크(이메일, GitHub, 이력서/PDF 다운로드 등) 클릭 이벤트 위임 추적
+  document.addEventListener('click', (e) => {
+    const link = e.target?.closest?.('a[href]');
+    if (!link) return;
+    const rawHref = (link.getAttribute('href') || '').trim();
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
+
+    const isMailOrTel = rawHref.startsWith('mailto:') || rawHref.startsWith('tel:');
+    const isDownload = link.hasAttribute('download') || /\.pdf(\?|$)/i.test(rawHref);
+    let isExternal = false;
+    let resolvedUrl = rawHref;
+
+    if (!isMailOrTel) {
+      try {
+        const parsed = new URL(rawHref, window.location.href);
+        resolvedUrl = parsed.href;
+        isExternal = parsed.origin !== window.location.origin;
+      } catch (err) {
+        isExternal = /^https?:\/\//i.test(rawHref);
+      }
+    }
+
+    if (!isMailOrTel && !isDownload && !isExternal) return;
+
+    const linkLabel =
+      link.dataset.trackLabel ||
+      link.getAttribute('aria-label') ||
+      link.textContent?.trim() ||
+      resolvedUrl;
+
+    trackEvent('outbound_click', {
+      link_label: linkLabel,
+      link_url: resolvedUrl
+    });
   });
 
   heroStageLayer?.addEventListener('click', () => {

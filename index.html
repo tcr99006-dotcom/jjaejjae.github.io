@@ -4,6 +4,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =================================================================== -->
+  <!-- Google Analytics 4 (GA4) & Microsoft Clarity 추적 스크립트 -->
+  <!-- [로컬 테스트 안내]
+       - 기본 동작: localhost / 127.0.0.1 / file:// 접속 시 운영 데이터 오염 방지를 위해 전송을 차단합니다.
+       - 로컬에서 GA4 DebugView로 이벤트를 확인하려면 아래 ALLOW_LOCAL_GA_DEBUG를 true로 변경하거나
+         주소창 뒤에 ?ga_debug=1 을 붙여 접속하세요. (debug_mode: true로 분리 수집) -->
+  <!-- =================================================================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RL92CFBSCJ"></script>
+  <script>
+    (function () {
+      var GA_ID = 'G-RL92CFBSCJ';
+      var CLARITY_ID = '101jgv72cnw';
+      var ALLOW_LOCAL_GA_DEBUG = false; // 로컬 테스트 시 true로 변경하면 GA4 DebugView에서 확인 가능
+
+      var host = window.location.hostname;
+      var isLocal =
+        window.location.protocol === 'file:' ||
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host === '[::1]';
+      var hasDebugQuery = window.location.search.indexOf('ga_debug=1') !== -1;
+      var shouldDisableGA = isLocal && !ALLOW_LOCAL_GA_DEBUG && !hasDebugQuery;
+
+      window.__GA_LOCAL_DISABLED__ = shouldDisableGA;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+
+      if (shouldDisableGA) {
+        // 로컬 환경에서는 GA4 전송을 공식 플래그로 차단 (운영 데이터 오염 방지)
+        window['ga-disable-' + GA_ID] = true;
+      } else {
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, {
+          debug_mode: isLocal || hasDebugQuery
+        });
+      }
+
+      // Microsoft Clarity (운영 환경에서만 로드)
+      if (CLARITY_ID && !isLocal) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY_ID);
+      }
+    })();
+  </script>
+
   <title>SHIN JAEHO · Podcast Portfolio Studio</title>
 
   <!-- Tailwind CSS CDN -->
